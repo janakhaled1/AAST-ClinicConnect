@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAST ClinicConnect — HCI Project Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #070D1F;
+  --navy2: #0D1535;
+  --purple: #7B2FD4;
+  --purple2: #9B59F5;
+  --purple3: #C4A3FA;
+  --teal: #0BBFA8;
+  --teal2: #14D9BF;
+  --teal3: #7EEEE4;
+  --white: #F0F4FF;
+  --dim: #8A93B8;
+  --red: #F04E4E;
+  --amber: #F5A623;
+  --green: #22D3A0;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* LAYOUT */
+.doc-wrap { max-width: 1100px; margin: 0 auto; padding: 60px 48px 120px; }
+
+/* NAV SIDEBAR */
+#toc {
+  position: fixed;
+  top: 0; left: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--navy2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 28px 0;
+  z-index: 100;
+}
+#toc::-webkit-scrollbar { width: 4px; }
+#toc::-webkit-scrollbar-thumb { background: rgba(123,47,212,.4); border-radius: 2px; }
+#toc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0 20px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+#toc a {
+  display: block;
+  padding: 7px 20px;
+  font-size: 13px;
+  color: rgba(240,244,255,.6);
+  text-decoration: none;
+  transition: all .15s;
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+#toc a:hover { color: var(--teal2); border-left-color: var(--teal2); background: rgba(11,191,168,.05); }
+#toc a.phase { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--purple3); margin-top: 8px; letter-spacing: .04em; }
+.doc-main { margin-left: 260px; }
+
+/* COVER */
+.cover {
+  background: radial-gradient(ellipse at 30% 50%, rgba(123,47,212,.35) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(11,191,168,.2) 0%, transparent 50%),
+              var(--navy);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 80px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: var(--purple);
+  filter: blur(120px);
+  opacity: .12;
+  top: -100px; left: -100px;
+  pointer-events: none;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: var(--teal);
+  filter: blur(120px);
+  opacity: .10;
+  bottom: -100px; right: -100px;
+  pointer-events: none;
+}
+.cover-inner { position: relative; z-index: 2; max-width: 820px; }
+.cover-pill {
+  display: inline-flex;
+  background: rgba(11,191,168,.18);
+  border: 1px solid rgba(11,191,168,.4);
+  color: var(--teal3);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 7px 18px; border-radius: 40px;
+  margin-bottom: 28px;
+}
+.cover h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 80px;
+  font-weight: 800;
+  line-height: 1.0;
+  background: linear-gradient(135deg, #fff 30%, var(--teal3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+.cover-sub {
+  font-size: 22px;
+  color: var(--teal3);
+  font-weight: 500;
+  margin-bottom: 36px;
+}
+.cover-divider {
+  height: 2px; width: 80px;
+  background: linear-gradient(90deg, var(--teal), var(--purple));
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+.cover-meta { font-size: 16px; color: var(--dim); line-height: 2.2; margin-bottom: 32px; }
+.cover-names { display: flex; gap: 16px; flex-wrap: wrap; }
+.name-chip {
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 16px;
+  color: var(--white);
+}
+.cover-stats {
+  margin-top: 40px;
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.stat-chip {
+  padding: 6px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.stat-chip.teal { background: rgba(11,191,168,.12); border: 1px solid rgba(11,191,168,.3); color: var(--teal3); }
+.stat-chip.purple { background: rgba(123,47,212,.18); border: 1px solid rgba(123,47,212,.4); color: var(--purple3); }
+
+/* SECTION HEADERS */
+.phase-header {
+  padding: 60px 0 32px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+.phase-header:first-of-type { border-top: none; margin-top: 0; padding-top: 40px; }
+.phase-badge {
+  display: inline-flex;
+  background: rgba(123,47,212,.25);
+  border: 1px solid rgba(123,47,212,.5);
+  color: var(--purple3);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 40px;
+  margin-bottom: 16px;
+}
+.phase-badge.teal { background: rgba(11,191,168,.18); border-color: rgba(11,191,168,.4); color: var(--teal3); }
+.phase-badge.red { background: rgba(240,78,78,.18); border-color: rgba(240,78,78,.4); color: #FCA5A5; }
+.phase-badge.amber { background: rgba(245,166,35,.18); border-color: rgba(245,166,35,.4); color: #FCD34D; }
+.phase-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff, var(--purple3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.phase-intro {
+  font-size: 18px;
+  color: rgba(240,244,255,.8);
+  max-width: 860px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 40px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sub-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--teal2);
+  margin: 28px 0 12px;
+}
+.sub-sub-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--purple3);
+  margin: 22px 0 10px;
+}
+
+/* BODY TEXT */
+p.body {
+  font-size: 18px;
+  line-height: 1.85;
+  color: rgba(240,244,255,.85);
+  margin-bottom: 16px;
+  max-width: 960px;
+}
+
+/* CARDS */
+.card-grid { display: grid; gap: 16px; margin: 20px 0; }
+.card-grid.col2 { grid-template-columns: 1fr 1fr; }
+.card-grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.col4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  opacity:0;
+}
+.card.teal-top::before { opacity:1; background:linear-gradient(90deg,var(--teal),var(--teal2)); }
+.card.purple-top::before { opacity:1; background:linear-gradient(90deg,var(--purple),var(--purple2)); }
+.card.red-top::before { opacity:1; background:var(--red); }
+.card.amber-top::before { opacity:1; background:var(--amber); }
+.card.green-top::before { opacity:1; background:var(--green); }
+.card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+.card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(240,244,255,.78);
+}
+
+/* STAT BOXES */
+.stat-row { display: flex; gap: 14px; margin: 20px 0; flex-wrap: wrap; }
+.stat-box {
+  background: linear-gradient(135deg, rgba(123,47,212,.25), rgba(11,191,168,.15));
+  border: 1px solid rgba(123,47,212,.35);
+  border-radius: 16px;
+  padding: 22px 26px;
+  text-align: center;
+  flex: 1;
+  min-width: 140px;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--purple2), var(--teal2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label { font-size: 14px; color: var(--dim); }
+
+/* QUOTE */
+.quote-block {
+  border-left: 4px solid var(--teal);
+  padding: 18px 24px;
+  background: rgba(11,191,168,.07);
+  border-radius: 0 12px 12px 0;
+  margin: 20px 0;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--teal3);
+  max-width: 960px;
+}
+.quote-block cite {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+/* NUMBERED LIST */
+.num-list { list-style: none; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+.num-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 17px;
+  color: rgba(240,244,255,.85);
+  line-height: 1.75;
+  max-width: 960px;
+}
+.num-list li .n {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--teal2);
+  min-width: 28px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+/* BULLET LIST */
+.bullet-list { list-style: none; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+.bullet-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 17px;
+  color: rgba(240,244,255,.85);
+  line-height: 1.75;
+  max-width: 960px;
+}
+.bullet-list li::before {
+  content: '—';
+  color: var(--teal2);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* TABLE */
+.tbl-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 20px 0;
+}
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: rgba(123,47,212,.25); }
+thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  letter-spacing: .07em;
+  color: var(--purple3);
+  font-weight: 700;
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody td {
+  padding: 13px 18px;
+  font-size: 16px;
+  color: rgba(240,244,255,.82);
+  vertical-align: top;
+  line-height: 1.6;
+}
+tbody tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+.col-teal { color: var(--teal2); font-weight: 600; }
+.col-purple { color: var(--purple3); font-weight: 600; }
+.col-red { color: #FCA5A5; font-weight: 600; }
+.col-green { color: #6EE7B7; font-weight: 600; }
+
+/* BADGE */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.badge-red { background: rgba(240,78,78,.2); color: #FCA5A5; border: 1px solid rgba(240,78,78,.35); }
+.badge-amber { background: rgba(245,166,35,.2); color: #FCD34D; border: 1px solid rgba(245,166,35,.35); }
+.badge-green { background: rgba(34,211,160,.2); color: #6EE7B7; border: 1px solid rgba(34,211,160,.35); }
+.badge-purple { background: rgba(155,89,245,.2); color: var(--purple3); border: 1px solid rgba(155,89,245,.35); }
+
+/* INSIGHT BOX */
+.insight {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  background: rgba(255,255,255,.04);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(240,244,255,.88);
+  margin-bottom: 10px;
+  max-width: 960px;
+}
+.insight-icon { font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+
+/* HMW GRID */
+.hmw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.hmw-item {
+  background: rgba(123,47,212,.1);
+  border: 1px solid rgba(123,47,212,.25);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 16px;
+  color: rgba(240,244,255,.88);
+  line-height: 1.6;
+  display: flex;
+  gap: 12px;
+}
+.hmw-item .q {
+  color: var(--purple3);
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+/* PERSONA CARD */
+.persona-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 30px;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+  max-width: 960px;
+}
+.persona-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--teal));
+}
+.persona-header {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.persona-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.persona-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.persona-role { font-size: 15px; color: var(--dim); }
+.persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.persona-field { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.persona-field-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; font-weight: 600; }
+.persona-field-value { font-size: 15px; color: rgba(240,244,255,.88); line-height: 1.6; }
+
+/* JOURNEY MAP */
+.journey-tag { display: inline-flex; padding: 6px 14px; border-radius: 24px; font-size: 15px; margin: 4px; }
+.journey-tag.normal { background: rgba(255,255,255,.05); border: 1px solid var(--border); color: rgba(240,244,255,.75); }
+.journey-tag.pain { background: rgba(240,78,78,.12); border: 1px solid rgba(240,78,78,.3); color: #FCA5A5; }
+
+/* STEP TRACKER */
+.step-tracker { margin: 20px 0; max-width: 860px; }
+.step-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  position: relative;
+}
+.step-item:last-child { padding-bottom: 0; }
+.step-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+.step-dot.done { background: var(--teal); color: var(--navy); }
+.step-dot.active { background: var(--purple); color: #fff; }
+.step-dot.future { background: rgba(255,255,255,.1); color: var(--dim); border: 2px dashed var(--dim); }
+.step-dot.warn { background: var(--amber); color: var(--navy); }
+.step-line {
+  position: absolute;
+  left: 15px; top: 32px; bottom: -16px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--teal), var(--purple));
+  opacity: .25;
+}
+.step-item:last-child .step-line { display: none; }
+.step-content { padding-top: 4px; }
+.step-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.step-desc { font-size: 15px; color: var(--dim); line-height: 1.6; }
+
+/* TRIAGE SECTION */
+.triage-row { display: flex; gap: 16px; margin: 20px 0; }
+.triage-block {
+  flex: 1;
+  border-radius: 16px;
+  padding: 26px 24px;
+  border: 1px solid var(--border);
+}
+.triage-block.emergency { background: rgba(240,78,78,.18); border-color: rgba(240,78,78,.4); }
+.triage-block.urgent { background: rgba(245,166,35,.15); border-color: rgba(245,166,35,.35); }
+.triage-block.routine { background: rgba(34,211,160,.12); border-color: rgba(34,211,160,.3); }
+.triage-dot { width: 16px; height: 16px; border-radius: 50%; margin-bottom: 12px; }
+.triage-block.emergency .triage-dot { background: var(--red); box-shadow: 0 0 14px var(--red); }
+.triage-block.urgent .triage-dot { background: var(--amber); box-shadow: 0 0 14px var(--amber); }
+.triage-block.routine .triage-dot { background: var(--green); box-shadow: 0 0 14px var(--green); }
+.triage-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.triage-block.emergency .triage-title { color: #F87171; }
+.triage-block.urgent .triage-title { color: #FCD34D; }
+.triage-block.routine .triage-title { color: #6EE7B7; }
+.triage-time { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; margin: 10px 0 4px; }
+.triage-block.emergency .triage-time { color: #F87171; }
+.triage-block.urgent .triage-time { color: #FCD34D; }
+.triage-block.routine .triage-time { color: #6EE7B7; }
+.triage-desc { font-size: 15px; color: rgba(240,244,255,.8); line-height: 1.6; }
+
+/* COLOUR SWATCHES */
+.swatch-row { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+.swatch-item { display: flex; gap: 14px; align-items: center; }
+.swatch { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; }
+.swatch-info strong { font-size: 16px; display: block; color: var(--white); }
+.swatch-info span { font-size: 14px; color: var(--dim); }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 20px 0; }
+
+/* INFO BOX */
+.info-box {
+  padding: 18px 22px;
+  border-radius: 12px;
+  margin: 16px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 960px;
+}
+.info-box.teal { background: rgba(11,191,168,.07); border: 1px solid rgba(11,191,168,.2); color: var(--teal3); }
+.info-box.purple { background: rgba(123,47,212,.12); border: 1px solid rgba(123,47,212,.3); color: var(--purple3); }
+.info-box.red { background: rgba(240,78,78,.08); border: 1px solid rgba(240,78,78,.2); color: #FCA5A5; }
+.info-box.amber { background: rgba(245,166,35,.08); border: 1px solid rgba(245,166,35,.2); color: #FCD34D; }
+.info-box.green { background: rgba(34,211,160,.07); border: 1px solid rgba(34,211,160,.2); color: #6EE7B7; }
+
+/* SECTION DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+/* BACK TO TOP */
+.back-top {
+  position: fixed;
+  bottom: 28px; left: 280px;
+  background: rgba(123,47,212,.4);
+  border: 1px solid var(--purple);
+  color: var(--purple3);
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: all .2s;
+}
+.back-top:hover { background: var(--purple); color: #fff; }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  #toc { display: none; }
+  .doc-main { margin-left: 0; }
+  .doc-wrap { padding: 40px 24px 80px; }
+  .cover { padding: 60px 24px; }
+  .cover h1 { font-size: 52px; }
+  .card-grid.col4 { grid-template-columns: 1fr 1fr; }
+  .card-grid.col3 { grid-template-columns: 1fr 1fr; }
+  .hmw-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .triage-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- TABLE OF CONTENTS -->
+<nav id="toc">
+<div id="toc-title">Contents</div>
+<a href="#cover">Cover</a>
+<a href="#overview">Project Overview</a>
+<a href="#problem">The Problem</a>
+<a class="phase" href="#phase1">Phase 1 — Needfinding</a>
+<a href="#field-obs">Field Observations</a>
+<a href="#interview1">Interview: Dr. Dabour</a>
+<a href="#interview2">Interview: Dr. Badr</a>
+<a href="#survey">Student Survey</a>
+<a href="#aeiou">AEIOU Framework</a>
+<a href="#personas">Personas (12)</a>
+<a href="#journey-maps">Journey Maps (3)</a>
+<a class="phase" href="#phase2">Phase 2 — Ideation</a>
+<a href="#affinity">Affinity Diagram</a>
+<a href="#insights">7 Key Insights</a>
+<a href="#hmw">How Might We</a>
+<a href="#problem-statement">Problem Statement</a>
+<a class="phase" href="#phase3">Phase 3 — Prototyping</a>
+<a href="#storyboards">Storyboards (3)</a>
+<a href="#lowfi">Low-Fi Prototype</a>
+<a class="phase" href="#phase4">Phase 4 — Heuristics</a>
+<a href="#violations">28 Violations</a>
+<a href="#critical-fixes">4 Critical Fixes</a>
+<a href="#walkthrough">Cognitive Walkthrough</a>
+<a class="phase" href="#phase5">Phase 5 — Hi-Fi</a>
+<a href="#design-system">Design System</a>
+<a href="#midfi">Mid-Fidelity</a>
+<a href="#hifi">High-Fidelity</a>
+<a href="#triage-design">Triage Display</a>
+<a href="#gestalt">Gestalt Principles</a>
+<a href="#patterns">Design Patterns</a>
+<a href="#hta">HTA Analysis</a>
+<a class="phase" href="#phase6">Phase 6 — Testing</a>
+<a href="#test-setup">Test Setup</a>
+<a href="#test-results">Results</a>
+<a href="#observations">Observations</a>
+<a href="#problems">8 Problems</a>
+<a class="phase" href="#phase7">Phase 7 — Iteration</a>
+<a href="#changes">7 Changes Made</a>
+<a href="#reflection">Reflection</a>
+<a href="#solution">Solution Summary</a>
+</nav>
+
+<div class="doc-main">
+
+<!-- COVER -->
+<section class="cover" id="cover">
+<div class="cover-inner">
+<div class="cover-pill">HCI Project — CCS4502 / CS451</div>
+<h1>AAST<br>ClinicConnect</h1>
+<div class="cover-sub">A Context-Aware Interactive System for University Healthcare</div>
+<div class="cover-divider"></div>
+<div class="cover-meta">
+Human-Computer Interaction — CCS4502 / CS451<br>
+Dr. Hanan Hassan &nbsp;·&nbsp; Eng. Abdelrahman Samy<br>
+Arab Academy for Science, Technology and Maritime Transport, Alexandria
+</div>
+<div class="cover-names">
+<div class="name-chip">👩‍💻 Jana Khaled — 221002677</div>
+<div class="name-chip">👩‍💻 Shahd Yasser — 221000272</div>
+</div>
+<div class="cover-stats">
+<span class="stat-chip teal">7 Research Methods</span>
+<span class="stat-chip purple">12 Personas</span>
+<span class="stat-chip teal">3 Journey Maps</span>
+<span class="stat-chip purple">3 Storyboards</span>
+<span class="stat-chip teal">28 Heuristic Violations</span>
+<span class="stat-chip purple">12 Screens Built</span>
+<span class="stat-chip teal">6 Usability Tests</span>
+</div>
+</div>
+</section>
+
+<div class="doc-wrap">
+
+<!-- PROJECT OVERVIEW -->
+<section id="overview">
+<div class="phase-header">
+<div class="phase-badge teal">Project Overview</div>
+<h2 class="phase-title">What is AAST ClinicConnect?</h2>
+<p class="phase-intro">A context-aware mobile healthcare application designed to modernise the university clinic experience at the Arab Academy for Science, Technology and Maritime Transport in Alexandria, Egypt. The system connects three healthcare facilities into one unified digital platform — eliminating paper, fragmentation, and information blindness across the entire care ecosystem.</p>
+</div>
+<div class="card-grid col3">
+<div class="card teal-top"><h4>🏥 University Clinic</h4><p>AAST on-campus clinic — the primary care hub for all students and employees, handling everything from routine consultations to emergency referrals</p></div>
+<div class="card purple-top"><h4>🩻 Imaging Hospitals</h4><p>Contracted external facilities for X-ray and radiology referrals — currently connected only by handwritten paper letters carried physically by the patient</p></div>
+<div class="card teal-top"><h4>🦵 iMove Physiotherapy</h4><p>iMove clinic in Smouha, Alexandria — the university's contracted physiotherapy partner, located 40 to 50 minutes from campus with zero digital connection to the university</p></div>
+</div>
+<div class="section-heading">Three Core Goals</div>
+<ul class="num-list">
+<li><span class="n">01</span>Eliminate the paper-based permission and referral system entirely — replacing every physical document with a digital equivalent that travels faster than the patient</li>
+<li><span class="n">02</span>Give every doctor instant access to complete patient medical profiles before the consultation begins — ending the information-blind practice that defines the current system</li>
+<li><span class="n">03</span>Give every student complete real-time visibility into their entire care journey from any location — whether they are in their dormitory, a classroom, or in pain on a football pitch</li>
+</ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+<div class="phase-badge red">⚠ The Problem</div>
+<h2 class="section-heading" style="border:none;margin-top:12px;">The Problem We Set Out to Solve</h2>
+<p class="body">The university clinic at AAST operates as a fragmented, paper-dependent, and information-blind system that places the full burden of coordination on the patient — even when that patient is sick, injured, or in pain. Five core failures were identified during the research phase that formed the foundation of the entire design process.</p>
+<div class="card-grid col2">
+<div class="card red-top"><h4>📋 Permission Slip Required First</h4><p>Students must physically collect a paper permission slip from the college president's administrative office before they can see a doctor — regardless of how sick, injured, or distressed they are at the time of need</p></div>
+<div class="card red-top"><h4>🩺 Zero Medical History for Doctors</h4><p>Doctors see 25 to 35 patients daily with no access to medical history, allergies, current medications, or prior diagnoses. Every single consultation begins from an informational ground zero</p></div>
+<div class="card red-top"><h4>🔄 6 Trips for One Physiotherapy Referral</h4><p>The physiotherapy referral chain requires a minimum of 6 separate trips across 3 different physical locations before a single session can begin — taking 2 to 3 days from injury to first treatment</p></div>
+<div class="card red-top"><h4>🚨 No Triage System at the Entrance</h4><p>There is no triage system at the clinic entrance. A student experiencing a cardiac event joins the exact same unorganised queue as a student renewing a routine prescription — with no priority, no differentiation, and no safety net</p></div>
+</div>
+<div class="info-box red">📊 <strong>16.7%</strong> of enrolled students have never visited the clinic — it is physically and informationally invisible. There are no signs directing students to the clinic location, no digital presence, and no onboarding process that makes the system known to new arrivals.</div>
+<div class="quote-block">"I counted it once — I made six separate trips just to start physiotherapy. And I had a knee injury the entire time." <cite>— Ahmed Mostafa, Persona 2</cite></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 1 -->
+<section id="phase1">
+<div class="phase-badge">Phase 1</div>
+<h2 class="phase-title">Phase 1 — Needfinding</h2>
+<p class="phase-intro">Phase 1 established the research foundation for the entire project through four parallel methods conducted simultaneously across the AAST clinic ecosystem. The goal was to build a comprehensive, multi-source, evidence-based understanding of the real user experience before any design work began.</p>
+<div class="card-grid col2">
+<div class="card teal-top"><h4>🔍 Field Observations</h4><p>8 structured observations at the university clinic and iMove Smouha — documenting real patient and staff behaviour in context using the AEIOU framework. Observations covered the admin office, clinic waiting area, consultation rooms, pharmacy, and the iMove facility</p></div>
+<div class="card purple-top"><h4>🎙 Stakeholder Interviews</h4><p>Two in-depth interviews with practicing medical professionals: Dr. Islam Dabour, university surgeon (face to face, approximately 40 minutes, conducted in Arabic and English) and Dr. Ahmed Badr, iMove physiotherapist (3-minute video interview at iMove Smouha)</p></div>
+<div class="card teal-top"><h4>📊 Student Survey</h4><p>12-response Google Form distributed across four faculties measuring overall satisfaction ratings, wait time experiences, modernisation priorities, and clinic usage patterns. Survey designed to quantify and validate the qualitative findings from the field observations</p></div>
+<div class="card purple-top"><h4>👥 Persona Development</h4><p>12 detailed user personas developed representing every stakeholder group — 6 student and employee personas, 4 medical staff personas, and 2 non-student user personas — each grounded entirely in direct observation and interview data</p></div>
+</div>
+</section>
+
+<!-- FIELD OBSERVATIONS -->
+<section id="field-obs">
+<h2 class="section-heading">Field Observations — 8 Key Observations</h2>
+<p class="body">Eight structured observations were conducted at the university clinic and iMove Smouha. The observations were guided by the AEIOU framework and focused on documenting the actual behaviour of patients and staff rather than asking them to describe it.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>#</th><th>Observation</th><th>Location</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">1</td><td>Permission paper bottleneck — students queuing at the admin office while visibly unwell, some sitting on the floor waiting</td><td>Admin office</td><td>Critical — delays care when care is most needed</td></tr>
+<tr><td class="col-teal">2</td><td>Manual reception — patient lookup done entirely by name with no digital record system, taking 3 to 5 minutes per patient</td><td>Clinic reception</td><td>High — bottleneck that compounds wait times</td></tr>
+<tr><td class="col-teal">3</td><td>No medical history visible during consultations — doctors verbally collecting history they have collected before</td><td>Consultation room</td><td>Critical — clinical safety and efficiency failure</td></tr>
+<tr><td class="col-teal">4</td><td>Physiotherapy chain requires minimum 5 trips before first session — a student with a knee injury physically counting trips</td><td>Clinic + iMove</td><td>Critical — patient burden, dropout risk</td></tr>
+<tr><td class="col-teal">5</td><td>No real-time information displayed anywhere in the facility — no queue numbers, no wait times, no announcements</td><td>Waiting area</td><td>High — creates uncertainty and anxiety</td></tr>
+<tr><td class="col-teal">6</td><td>No medication monitoring — handwritten prescriptions dispensed with no verification against patient history</td><td>Pharmacy</td><td>High — prescription integrity risk</td></tr>
+<tr><td class="col-teal">7</td><td>No triage system at the entrance — all patients enter through one door and join one undifferentiated queue</td><td>Clinic entrance</td><td>Critical — clinical safety emergency risk</td></tr>
+<tr><td class="col-teal">8</td><td>iMove located 40 to 50 minutes from campus — observed a student struggling to navigate there without local transport knowledge</td><td>iMove Smouha</td><td>High — access barrier causing treatment dropout</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- INTERVIEW 1 -->
+<section id="interview1">
+<h2 class="section-heading">Interview — Dr. Islam Dabour, General Surgeon</h2>
+<p class="body">Dr. Islam Dabour is a general surgeon and physician at the AAST university clinic. He conducts daily consultations with students and employees, manages all in-clinic prescriptions and referrals, and has direct knowledge of the systemic failures in the current process. The interview was conducted face to face at the university clinic and lasted approximately 40 minutes, with notes recorded in both Arabic and English.</p>
+<ul class="num-list">
+<li><span class="n">01</span><strong style="color:var(--teal2);">Digital permission is technically feasible and urgently needed.</strong> The physical permission slip system is the most visible barrier between a sick student and medical care. Dr. Dabour confirmed that digitalisation is operationally possible and would significantly reduce administrative delay and patient burden at the first point of contact.</li>
+<li><span class="n">02</span><strong style="color:var(--teal2);">Patient lookup fails when students are unwell.</strong> The current name-based lookup system breaks down when students cannot correctly recall or provide their registration number at reception — a surprisingly common occurrence when the patient is sick, in pain, or distressed.</li>
+<li><span class="n">03</span><strong style="color:var(--teal2);">Medical history collected at enrollment is never accessible.</strong> The university collects health information from every student during the enrollment process. This data is stored in an administrative system that is completely disconnected from the clinical system — making it invisible to every doctor who sees that student for the remainder of their enrollment.</li>
+<li><span class="n">04</span><strong style="color:var(--teal2);">Prescription integrity is a confirmed and documented concern.</strong> Handwritten prescriptions cannot be verified against patient records or previous prescriptions. Medication misuse patterns have been directly observed by clinic staff, and the current system has no mechanism to detect or flag these patterns automatically.</li>
+<li><span class="n">05</span><strong style="color:var(--teal2);">Visit frequency monitoring is done manually by staff memory.</strong> The only mechanism for detecting unusual visit patterns — such as a student visiting 8 times in a single month — is individual staff members noticing and remembering it. An automated flagging system would significantly improve clinical oversight without requiring any additional staff effort.</li>
+<li><span class="n">06</span><strong style="color:var(--teal2);">The absence of triage creates a genuine and documented clinical safety risk.</strong> Dr. Dabour directly stated that a student experiencing a cardiac event would join the same queue as a student with a minor cold. This is not a theoretical risk but a systemic vulnerability that exists every day the clinic is open.</li>
+</ul>
+</section>
+
+<!-- INTERVIEW 2 -->
+<section id="interview2">
+<h2 class="section-heading">Interview — Dr. Ahmed Badr, Senior Physiotherapist, iMove</h2>
+<p class="body">Dr. Ahmed Badr is a senior physiotherapist at iMove clinic in Smouha, Alexandria — one of the university's contracted external physiotherapy facilities. iMove has been under contract with AAST for 3 to 4 years. Dr. Badr works Saturdays, Mondays, and Wednesdays from 12pm to 9pm. The interview was conducted as a 3-minute video at the iMove facility and represents the most direct available insight into the external facility experience of the referral chain.</p>
+<div class="card-grid col3">
+<div class="card amber-top"><h4>⏱ 2 to 3 Day Full Journey</h4><p>The full referral process from the initial bone doctor consultation to the first physiotherapy session takes 2 to 3 days. The patient physically carries every document between every facility — no digital communication exists between any of the parties involved at any stage of the process</p></div>
+<div class="card amber-top"><h4>📭 Zero Advance Information Received</h4><p>Dr. Badr receives AAST referral patients with no advance preparation whatsoever. The first session is effectively spent gathering the medical history and treatment context that the referring doctor at the university clinic already has — reducing the clinical value of that initial session significantly</p></div>
+<div class="card amber-top"><h4>🏫 On-Campus Room Strongly Recommended</h4><p>The 40 to 50 minute distance from campus is a genuine clinical barrier to treatment completion — not merely an inconvenience. Patients discontinue physiotherapy specifically because of the travel requirement. Dr. Badr directly expressed strong support for an on-campus physiotherapy arrangement</p></div>
+</div>
+<div class="quote-block">"The student arrives with a piece of paper. That is all I know about them. I have no idea what the doctor said, what the X-ray showed, or what treatment plan was originally intended." <cite>— Dr. Ahmed Badr, iMove Smouha</cite></div>
+</section>
+
+<!-- SURVEY -->
+<section id="survey">
+<h2 class="section-heading">Student Survey — 12 Responses Across 4 Faculties</h2>
+<p class="body">A structured Google Form survey was distributed to students across four faculties to quantify the qualitative findings from the field observations and interviews. The survey covered overall satisfaction ratings, wait time experiences, facility priorities, and attitudes toward digital solutions. With 12 responses, the data is directional rather than statistically definitive — but its alignment with every qualitative finding significantly strengthens the evidence base.</p>
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">83.3%</div><div class="stat-label">waited longer than 15 minutes</div></div>
+<div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">open to digital booking</div></div>
+<div class="stat-box"><div class="stat-num">58.3%</div><div class="stat-label">record-keeping as top priority</div></div>
+<div class="stat-box"><div class="stat-num">16.7%</div><div class="stat-label">never visited the clinic while enrolled</div></div>
+</div>
+<div class="card-grid col2">
+<div class="card">
+<h4>Satisfaction and Availability</h4>
+<ul class="bullet-list">
+<li>50% rated overall clinic satisfaction at only 3 out of 5 — the single most common satisfaction score</li>
+<li>41.7% rated staff availability at 3 or below — indicating a perceived shortage of accessible clinical time</li>
+<li>25% felt their medical issue was not properly handled during their last clinic visit</li>
+</ul>
+</div>
+<div class="card">
+<h4>Facility and Technology Priorities</h4>
+<ul class="bullet-list">
+<li>58.3% independently identified the waiting area as the facility element most needing improvement</li>
+<li>58.3% chose technology for digital record-keeping as the single highest modernisation priority — ahead of facilities, staffing, or hours</li>
+</ul>
+</div>
+</div>
+<div class="info-box teal">✅ The survey confirmed and quantified every qualitative finding from the field observations and interviews — validating the entire design direction before a single screen was sketched. The convergence of 100% openness to digital booking with 58.3% citing record-keeping as the top priority provides statistical weight to the core design direction of Phase 3.</div>
+</section>
+
+<!-- AEIOU -->
+<section id="aeiou">
+<h2 class="section-heading">AEIOU Observation Framework</h2>
+<p class="body">The AEIOU framework — Activities, Environments, Interactions, Objects, Users — was applied during the field observation phase to structure findings across five dimensions. This framework ensures that observations are captured comprehensively across both the physical context and the human behaviour within it.</p>
+<div class="card-grid col2">
+<div class="card purple-top">
+<h4>🏃 Activities</h4>
+<p>Permission slip collection at the admin office. Manual patient lookup by name at reception. Verbal medical history collection at the start of every consultation. Unorganised queue waiting with no time visibility. Handwritten prescription processing at the pharmacy. Paper referral letters physically carried between facilities. Football coach accompanying injured players through the entire referral chain because they cannot navigate it independently.</p>
+</div>
+<div class="card teal-top">
+<h4>🏢 Environments</h4>
+<p>College president's administrative office (permission slip issuance). Clinic waiting area — congested, no queue signage, no wait time displays, seating at capacity during peak hours. Consultation rooms — single basic desktop terminal, paper patient files, minimal equipment. Clinic entrance — one shared door, no triage display of any kind. External imaging hospitals — no advance preparation received. iMove Smouha — a professional, well-equipped facility with zero digital connection to the university.</p>
+</div>
+<div class="card purple-top">
+<h4>🔗 Interactions</h4>
+<p>Patient to receptionist: verbal provision of registration number at every visit — frequently failing when the patient is unwell. Doctor to patient: complete verbal medical history collection from scratch at the start of every consultation. Patient to paper: physical carrying of every document between every facility at every stage of the referral chain. University clinic to iMove: absolutely zero digital interaction of any kind — the patient is the only information channel between these two contracted facilities.</p>
+</div>
+<div class="card teal-top">
+<h4>📦 Objects</h4>
+<p>Physical permission slip — the primary access barrier to care. Handwritten prescription paper — unverifiable, illegible, and forgeable. Paper referral letter — patient-carried, frequently incomplete, occasionally illegible. Student registration card — the only available identification document. Manual dispensing log kept by the pharmacist. Paper physiotherapy session prescription. Paper approval letter requiring a physical return trip to the university.</p>
+</div>
+</div>
+<div class="card" style="margin-top:14px;">
+<h4>👤 Users Observed and Studied</h4>
+<p>Students (domestic and international), university employees with chronic conditions, general practitioners, ER doctor, clinic receptionist, university physiotherapy coordinator, sports coaches, iMove physiotherapy staff, pharmacy staff</p>
+</div>
+</section>
+
+<!-- PERSONAS -->
+<section id="personas">
+<h2 class="section-heading">Personas — 12 Stakeholders Represented</h2>
+<p class="body">Twelve detailed user personas were developed representing every stakeholder group identified during the research phase. Each persona is grounded entirely in direct observation, interview findings, and survey data — not assumptions. The personas are organised into four categories: student personas, employee personas, medical staff personas, and external facility personas.</p>
+
+<div class="sub-heading">Student and Employee Personas</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🎓</div>
+<div><div class="persona-name">Persona 1 — Nour El-Sayed</div><div class="persona-role">20 years old · 2nd year Pharmacy student · Female · Alexandria</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Lifestyle context</div><div class="persona-field-value">Health-conscious student managing a demanding academic schedule in the Faculty of Pharmacy. Highly aware of pharmacological risks and medication safety due to her studies — making the clinic's failure to record her allergy even more alarming to her personally.</div></div>
+<div class="persona-field"><div class="persona-field-label">Work / Life situation</div><div class="persona-field-value">Balances coursework and university life while navigating a clinic system that she finds clinically alarming. Has a documented penicillin allergy that the system has never stored despite multiple visits across two academic years.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">Wants her allergy permanently on record and visible to every doctor before she walks into the room. Needs to check wait times remotely before making the trip. Wants to stop manually declaring her allergy at every single visit.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">Frustrated that no one ever records her critical allergy information despite her repeatedly stating it. Finds the clinic process disproportionately long for routine illnesses. Feels the system treats each of her visits as if she has never been before.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I have a penicillin allergy and I say it every single time I walk in. It feels like no one is recording anything." <cite>— Nour El-Sayed</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">⚽</div>
+<div><div class="persona-name">Persona 2 — Ahmed Mostafa</div><div class="persona-role">22 years old · 4th year Engineering student · Male · University football team</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Lifestyle context</div><div class="persona-field-value">Active student athlete who trains regularly with the university football team. Sports injuries are an occupational reality of his student life, making the clinic's physiotherapy referral process directly relevant and repeatedly encountered.</div></div>
+<div class="persona-field"><div class="persona-field-label">Key incident</div><div class="persona-field-value">Sustained a knee injury during training. Counted a total of 6 separate trips across 3 different locations before his first physiotherapy session could begin. Physically travelled while injured — relied on taxis because he could not walk normally.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A streamlined referral process that does not require physical presence at every single administrative step. The ability to track where his treatment is at any point without needing to contact the clinic. Getting back to training as quickly as medically possible.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">The 6-trip process with a knee injury was physically painful and administratively absurd. Re-explaining his entire medical situation from scratch at every single facility. The 2 to 3 day delay before treatment even started.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"Six trips for one injury. I had to take taxis because I could not walk properly. Why does a digital system not exist for this?" <cite>— Ahmed Mostafa</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">👨‍⚕️</div>
+<div><div class="persona-name">Persona 3 — Dr. Khaled Farouk</div><div class="persona-role">38 years old · General Practitioner · AAST University Clinic</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Professional context</div><div class="persona-field-value">General practitioner at the AAST university clinic, conducting daily consultations with students and employees. Sees between 25 and 35 patients per day during peak periods — leaving approximately 8 to 12 minutes per patient for consultation.</div></div>
+<div class="persona-field"><div class="persona-field-label">Information access</div><div class="persona-field-value">Has absolutely no access to any patient medical history before or during consultations. The university collects health data at enrollment but this information is stored in an administrative system that the clinical system cannot access. Every consultation starts from zero.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">Digital health records accessible from the consultation room. Allergy and medication alerts visible before a patient walks in. A structured queue system that allows him to prepare before each consultation rather than being perpetually reactive.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">Making critical prescribing decisions without any knowledge of the patient's history, medications, or allergies. Writing the same referral letters by hand dozens of times per week. Having no way to know whether patients he referred actually followed up on the referral.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I see a new patient every few minutes. I know nothing about them before they walk in. I am making clinical decisions completely blind." <cite>— Dr. Khaled Farouk</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">👩‍💼</div>
+<div><div class="persona-name">Persona 4 — Fatma Hassan</div><div class="persona-role">35 years old · Administrative employee · Faculty of Arts · Chronic back pain</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Lifestyle context</div><div class="persona-field-value">Full-time administrative employee managing a chronic back condition that requires regular physiotherapy and prescription renewals. Works a standard 9 to 5 schedule that makes clinic visits during peak student hours logistically difficult.</div></div>
+<div class="persona-field"><div class="persona-field-label">Work / Life situation</div><div class="persona-field-value">The clinic system was designed around student schedules and provides no special accommodation for working employees. Getting a prescription renewal requires either taking time off work or arriving during the most congested clinic hours.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A system that accommodates employee users as naturally as student users. The ability to request prescription renewals without a full clinic visit for routine repeat prescriptions. Digital management of her ongoing physiotherapy without repeated physical trips to the clinic for administrative steps.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">Cannot take half a day off work every time she needs a prescription renewal. The system treats her chronic condition as if it requires a full new consultation at every visit. No recognition that her condition and its treatment are ongoing rather than episodic.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I cannot take half a day off every time I need to renew a prescription. This happens every month. The system does not see me as an ongoing patient." <cite>— Fatma Hassan</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🆕</div>
+<div><div class="persona-name">Persona 5 — Omar Tarek</div><div class="persona-role">18 years old · 1st year student · Never found the clinic in 3 months</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Situation</div><div class="persona-field-value">First-year undergraduate who needed to visit the clinic twice in his first semester but failed to locate it on both occasions. Spent 45 minutes on his first attempt walking around the campus with no signage, no map reference, and no digital information to guide him.</div></div>
+<div class="persona-field"><div class="persona-field-label">Flagging issue</div><div class="persona-field-value">When he finally located the clinic and began visiting regularly due to a sports injury, the frequency of his visits triggered an internal concern flag — he was effectively penalised for legitimately using a facility that he had previously been unable to find.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A clear onboarding process that makes the clinic location, services, and access procedure known to every new student from their first day. The ability to see wait times and book visits digitally without needing to physically locate the clinic first.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">A healthcare facility that is invisible to the people who need it most. No orientation, no signage, no digital presence. Being flagged as suspicious when his high visit frequency was entirely due to his injury and the previous inaccessibility of the clinic.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I walked around for 45 minutes looking for the clinic. There are no signs anywhere on campus. I had to ask three different people." <cite>— Omar Tarek</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🏥</div>
+<div><div class="persona-name">Persona 6 — Sara Mahmoud</div><div class="persona-role">21 years old · 3rd year Medical student</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Academic context</div><div class="persona-field-value">Third-year medical student studying healthcare informatics, clinical decision support, and electronic health record systems as part of her core curriculum. The gap between what she studies in her academic work and what she experiences at her own campus clinic is a source of constant cognitive dissonance.</div></div>
+<div class="persona-field"><div class="persona-field-label">Key frustration</div><div class="persona-field-value">Studies the clinical and operational benefits of electronic health records, patient portals, and digital referral systems in class — then walks into her own university clinic and interacts with a system that is entirely paper-based and would be considered outdated by the standards she is trained to apply.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A clinic system that at minimum meets the standards she is being trained to expect in her professional career. Digital health records, electronic prescriptions, and a referral system that matches the theoretical frameworks she studies.</div></div>
+<div class="persona-field"><div class="persona-field-label">Unique value</div><div class="persona-field-value">Represents the student group most capable of articulating specific technical failures and most likely to advocate for digitisation if the tools exist. Her perspective bridges clinical knowledge and student user experience in a uniquely valuable way.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"We study electronic health records and clinical decision support systems in class. Then I walk into our own clinic and there is not a single screen in sight." <cite>— Sara Mahmoud</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🏟</div>
+<div><div class="persona-name">Persona 7 — Hesham Abdallah</div><div class="persona-role">45 years old · University Football Coach</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Professional context</div><div class="persona-field-value">University football coach responsible for player welfare, training schedules, and coordination with the medical staff regarding player fitness and clearance to play. Sports injuries among players are a regular occurrence that directly affects his team's training capacity and competitive performance.</div></div>
+<div class="persona-field"><div class="persona-field-label">Current role in the system</div><div class="persona-field-value">Currently accompanies injured players through the entire physiotherapy referral process because players cannot navigate it independently. This means Hesham loses training time and personal work time on every single player injury — an indirect operational cost the current system imposes on the sports department.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">Automatic notification when a player is medically cleared to return to training — the single most operationally valuable feature for his role. The ability to see a player's treatment progress without needing to contact the clinic manually. A referral process that does not require his physical presence at every step.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">Being effectively forced to act as a patient navigator for adult players because the system is too complex and physically demanding for an injured person to navigate alone. Having no visibility into when a player will be cleared to return without making a phone call to the clinic.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I should be on the pitch. Not in waiting rooms filling out forms for my players. I am their coach, not their administrative assistant." <cite>— Hesham Abdallah</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🦵</div>
+<div><div class="persona-name">Persona 8 — Dr. Ahmed Badr</div><div class="persona-role">32 years old · Senior Physiotherapist · iMove Smouha · Works Sat/Mon/Wed 12–9pm</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Professional context</div><div class="persona-field-value">Senior physiotherapist at iMove Smouha, contracted with AAST for 3 to 4 years. Receives regular referral patients from the university clinic. Works in a well-equipped facility that is geographically and informationally isolated from the university despite the contractual relationship.</div></div>
+<div class="persona-field"><div class="persona-field-label">Current information access</div><div class="persona-field-value">Receives AAST referral patients with zero advance information. The only information available about each patient is contained in the handwritten referral letter they carry — which typically provides little more than the patient's name and the condition being referred.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A digital referral system that transmits the full patient profile, X-ray results, and clinical notes to iMove before the patient arrives — enabling the first session to begin actual treatment rather than history-gathering. Digital communication channels with the referring university doctor.</div></div>
+<div class="persona-field"><div class="persona-field-label">Unique insight</div><div class="persona-field-value">Directly confirmed the clinical impact of the information gap: the quality of the first physiotherapy session is significantly reduced when no advance information is available. Also provided the strongest direct endorsement of an on-campus physiotherapy room as a practical solution to the distance barrier.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"The student arrives with a piece of paper. That is all I know about them. I spend the first session getting information the doctor at the university already has." <cite>— Dr. Ahmed Badr</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🌍</div>
+<div><div class="persona-name">Persona 9 — Lucas Ferreira</div><div class="persona-role">23 years old · Exchange student from Brazil · Limited Arabic · Intermediate English</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Situation</div><div class="persona-field-value">International exchange student from Brazil completing one academic year at AAST. Speaks limited Arabic and intermediate English — enough to navigate academic life with difficulty but insufficient for navigating a medical system where instructions are delivered verbally in Arabic.</div></div>
+<div class="persona-field"><div class="persona-field-label">Key incident</div><div class="persona-field-value">Needed an X-ray referral and was given a handwritten address on a piece of paper with no map reference, no English translation of the facility name, no distance estimate, no instructions on how to get there, and no indication of what to bring or what to expect.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A system with clear English-language support and mapped, navigable directions to all contracted facilities. Digital confirmation of appointments and referrals in a language he can read. Instructions that do not assume local geographic knowledge or Arabic language fluency.</div></div>
+<div class="persona-field"><div class="persona-field-label">Frustrations</div><div class="persona-field-value">Being handed a paper address in Arabic script for a facility in a city he has been in for two months. Having no local transport, no ability to read the address properly, and no one available to help him navigate. Feeling invisible to a system that is not designed to acknowledge his existence as a user.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"They gave me an address on paper. I do not have a car. I do not know Alexandria. And the address was in Arabic." <cite>— Lucas Ferreira</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">📋</div>
+<div><div class="persona-name">Persona 10 — Dina Ramadan</div><div class="persona-role">28 years old · Clinic Receptionist · AAST University Clinic</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Professional context</div><div class="persona-field-value">Clinic receptionist responsible for patient check-in, record lookup, queue management, and fielding enquiries from every student and employee who approaches the front desk. Her workday is defined by the absence of digital tools.</div></div>
+<div class="persona-field"><div class="persona-field-label">Current information access</div><div class="persona-field-value">Has access to a basic registration database that requires manual lookup by name or registration number. No integrated medical record system. No digital queue management. No way to answer basic questions — such as how long the wait will be, or where a specific doctor is today — without physically finding out.</div></div>
+<div class="persona-field"><div class="persona-field-label">Information burden</div><div class="persona-field-value">Spends approximately 50% of her working day answering questions that a digital information screen could answer: where is the clinic, what documents do I need, how long is the wait, is the doctor available today, what are the clinic hours. The same questions, every day, from different students who have no other source of this information.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">A system that handles routine information requests automatically — freeing her time for tasks that genuinely require a human. Digital patient check-in that reduces the queue at the reception desk. A queue management system that she can update and students can see remotely.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I spend half my day telling people where the clinic is and what documents they need. Every single day. The same questions. From different people." <cite>— Dina Ramadan</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🩺</div>
+<div><div class="persona-name">Persona 11 — Dr. Mona Samir</div><div class="persona-role">41 years old · General Practitioner · Chronic condition management</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Professional context</div><div class="persona-field-value">General practitioner at the AAST clinic specialising in chronic condition management for employees — a patient group that requires longitudinal care, regular prescription renewals, and treatment continuity over months and years rather than episodic care for acute illnesses.</div></div>
+<div class="persona-field"><div class="persona-field-label">Core professional frustration</div><div class="persona-field-value">Has patients she has seen twelve or more times across multiple academic years. Still has no access to any medical record from any of those previous visits unless the patient remembers to bring documentation or accurately recalls their own treatment history. Every consultation begins with the same information deficit regardless of how many times she has seen that patient.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">Longitudinal patient records that accumulate across every visit and are accessible in every subsequent consultation. Automated prescription renewal tracking for patients on long-term medications. The ability to see treatment progression over time rather than managing each visit in isolation.</div></div>
+<div class="persona-field"><div class="persona-field-label">Unique value</div><div class="persona-field-value">Represents the case for continuity of care — the argument that the system's failure is not just about individual visits but about the impossibility of providing quality ongoing healthcare without accumulated records.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"I have patients I have seen twelve times. I still know nothing about their medical history unless they remember to tell me at each visit." <cite>— Dr. Mona Samir</cite></div>
+</div>
+
+<div class="persona-card">
+<div class="persona-header">
+<div class="persona-icon">🚨</div>
+<div><div class="persona-name">Persona 12 — Dr. Amr Youssef</div><div class="persona-role">35 years old · Emergency Room Doctor · AAST Clinic</div></div>
+</div>
+<div class="persona-grid">
+<div class="persona-field"><div class="persona-field-label">Professional context</div><div class="persona-field-value">Emergency room doctor at the AAST clinic responsible for the most time-critical cases in the system. Makes rapid clinical decisions for patients who may be unable to communicate their own medical information, history, or emergency contact details.</div></div>
+<div class="persona-field"><div class="persona-field-label">Critical data gap</div><div class="persona-field-value">Has treated unconscious or semiconscious students with absolutely zero medical data available — no blood type, no allergies, no current medications, no emergency contact, no prior medical history. The university has this information on file from enrollment. It is inaccessible to the ER doctor at the moment it is most needed.</div></div>
+<div class="persona-field"><div class="persona-field-label">Goals</div><div class="persona-field-value">Instant access to blood type, known allergies, and emergency contact information for every enrolled student — accessible via a QR scan at the ER desk. The triage display at the clinic entrance that fast-tracks genuine emergencies directly to the ER rather than letting them join the general queue.</div></div>
+<div class="persona-field"><div class="persona-field-label">Represents</div><div class="persona-field-value">The most extreme and most critical consequence of the information blindness problem — where the absence of data is not a frustration or an inefficiency but a potential clinical safety emergency. Dr. Amr is the persona who makes the case for why this project matters.</div></div>
+</div>
+<div class="quote-block" style="margin-top:16px;">"An unconscious student arrives. I do not know their blood type. I do not know their allergies. I do not know who to call. I have absolutely nothing. And I have to make a decision right now." <cite>— Dr. Amr Youssef</cite></div>
+</div>
+</section>
+
+<!-- JOURNEY MAPS -->
+<section id="journey-maps">
+<h2 class="section-heading">Journey Maps — 3 User Journeys Mapped</h2>
+<p class="body">Three journey maps were produced documenting the current and proposed user experience across the three most critical user scenarios identified in the research. Each journey map covers all stages of the experience, the emotional trajectory, and key pain points — and was used directly to drive the design decisions in Phase 3.</p>
+
+<div class="sub-heading">Journey Map 1 — Nour's General Clinic Visit · Rating: Poor</div>
+<div class="two-col">
+<div>
+<div class="sub-sub-heading" style="color:var(--red);">Current State Stages</div>
+<div class="step-tracker">
+<div class="step-item"><div class="step-dot future">1</div><div class="step-line"></div><div class="step-content"><div class="step-title">Wakes up sick</div><div class="step-desc">Decides to visit the clinic — no knowledge of the process or what to bring</div></div></div>
+<div class="step-item"><div class="step-dot future">2</div><div class="step-line"></div><div class="step-content"><div class="step-title">Admin office queue</div><div class="step-desc">Waits for permission slip while feeling unwell — process takes 15 to 30 minutes</div></div></div>
+<div class="step-item"><div class="step-dot future">3</div><div class="step-line"></div><div class="step-content"><div class="step-title">Clinic queue — no visibility</div><div class="step-desc">Joins unorganised queue with no wait time indication or queue number</div></div></div>
+<div class="step-item"><div class="step-dot future">4</div><div class="step-line"></div><div class="step-content"><div class="step-title" style="color:var(--red);">Declares allergy — again</div><div class="step-desc">Doctor has no allergy record on file — near-miss prescription danger every time</div></div></div>
+<div class="step-item"><div class="step-dot future">5</div><div class="step-line"></div><div class="step-content"><div class="step-title">Pharmacy queue</div><div class="step-desc">Manual dispensing from handwritten prescription — additional 20 minute wait</div></div></div>
+<div class="step-item"><div class="step-dot future">6</div><div class="step-content"><div class="step-title">Leaves after 2 hours</div><div class="step-desc">Exhausted, frustrated — allergy still unrecorded for the next visit</div></div></div>
+</div>
+<p style="font-size:15px;color:var(--dim);">Emotional journey: <span style="color:var(--amber);">Anxious</span> → <span style="color:var(--red);">Frustrated</span> → <span style="color:var(--red);">Worried</span> → <span style="color:var(--red);">Exhausted</span></p>
+</div>
+<div>
+<div class="sub-sub-heading" style="color:var(--green);">Future State — ClinicConnect</div>
+<div class="step-tracker">
+<div class="step-item"><div class="step-dot done">1</div><div class="step-line"></div><div class="step-content"><div class="step-title">Wakes up sick</div><div class="step-desc">Opens app from bed — takes 2 minutes to submit the request</div></div></div>
+<div class="step-item"><div class="step-dot done">2</div><div class="step-line"></div><div class="step-content"><div class="step-title">Receives ticket A-07</div><div class="step-desc">Queue number instantly confirmed with real-time estimated wait of 18 minutes</div></div></div>
+<div class="step-item"><div class="step-dot done">3</div><div class="step-line"></div><div class="step-content"><div class="step-title" style="color:var(--teal2);">Allergy flagged in red</div><div class="step-desc">Doctor sees the penicillin allergy in red before Nour enters the room</div></div></div>
+<div class="step-item"><div class="step-dot done">4</div><div class="step-line"></div><div class="step-content"><div class="step-title">Safe prescription</div><div class="step-desc">Correct medication prepared first time — no verbal declaration needed</div></div></div>
+<div class="step-item"><div class="step-dot done">5</div><div class="step-content"><div class="step-title">Leaves after 25 minutes</div><div class="step-desc">Safe, satisfied — allergy permanently recorded for every future visit</div></div></div>
+</div>
+<p style="font-size:15px;color:var(--dim);">Emotional journey: <span style="color:var(--teal2);">Calm</span> → <span style="color:var(--green);">Informed</span> → <span style="color:var(--green);">Safe</span> → <span style="color:var(--green);">Satisfied</span></p>
+</div>
+</div>
+
+<div class="sub-heading">Journey Map 2 — Ahmed's Physiotherapy Pathway · Rating: Very Poor</div>
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num" style="color:#F87171;">6</div><div class="stat-label">minimum trips</div></div>
+<div class="stat-box"><div class="stat-num" style="color:#F87171;">3</div><div class="stat-label">locations</div></div>
+<div class="stat-box"><div class="stat-num" style="color:#F87171;">2–3</div><div class="stat-label">days to first session</div></div>
+<div class="stat-box"><div class="stat-num" style="color:#F87171;">16</div><div class="stat-label">journey stages</div></div>
+</div>
+<p class="body">The 16 stages of Ahmed's current physiotherapy journey:</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;">
+<span class="journey-tag normal">1. Injures knee</span>
+<span class="journey-tag pain">2. Admin office — permission slip</span>
+<span class="journey-tag pain">3. Clinic queue while injured</span>
+<span class="journey-tag pain">4. Handwritten X-ray referral</span>
+<span class="journey-tag pain">5. Travels to external hospital</span>
+<span class="journey-tag pain">6. Returns with X-ray</span>
+<span class="journey-tag pain">7. Sees doctor again</span>
+<span class="journey-tag pain">8. Handwritten iMove referral</span>
+<span class="journey-tag pain">9. Travels 40–50 min to iMove</span>
+<span class="journey-tag pain">10. Re-explains everything from scratch</span>
+<span class="journey-tag pain">11. Session plan requires approval letter</span>
+<span class="journey-tag pain">12. Returns to university</span>
+<span class="journey-tag pain">13. Gets handwritten approval letter</span>
+<span class="journey-tag pain">14. Returns to iMove — again</span>
+<span class="journey-tag normal">15. First session finally begins</span>
+<span class="journey-tag normal">16. Repeat cycle for every session</span>
+</div>
+<p style="font-size:16px;color:var(--dim);">Emotional journey: <span style="color:var(--amber);">Pain</span> → <span style="color:var(--red);">Frustration</span> → <span style="color:var(--red);">Exhaustion</span> → <span style="color:var(--red);">Defeat</span></p>
+
+<div class="sub-heading">Journey Map 3 — Dr. Dabour's Daily Workflow · Rating: Moderate</div>
+<p class="body">While Dr. Dabour's journey is rated moderate rather than poor — because he is an experienced professional who has adapted to the system's limitations — the underlying information deficit creates constant low-grade friction and occasional significant clinical risk.</p>
+<ul class="bullet-list">
+<li>Arrives at clinic with no overview of the day ahead — no patient list, no preparation possible</li>
+<li>Opens each consultation starting from zero — same history collection routine for every patient every day</li>
+<li>Writes prescriptions by hand with no verification against medication history or known allergies</li>
+<li>Writes referral letters by hand — no digital transmission, no tracking, no confirmation of receipt</li>
+<li>Has no way of knowing whether any patient he referred last week actually followed up</li>
+<li>Ends every day with no digital record of any consultation he conducted</li>
+</ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 2 -->
+<section id="phase2">
+<div class="phase-badge">Phase 2</div>
+<h2 class="phase-title">Phase 2 — Problem Definition & Ideation</h2>
+<p class="phase-intro">Phase 2 synthesised all research findings from Phase 1 into a structured understanding of the problem space, identified the most important design opportunities, and generated the ideas that became the features of the final system.</p>
+</section>
+
+<section id="affinity">
+<h2 class="section-heading">Affinity Diagram — 6 Problem Clusters</h2>
+<p class="body">All findings from field observations, interviews, and survey responses were written on individual notes and physically grouped using the affinity diagramming method. The process produced 6 distinct thematic clusters that defined the shape of the problem space.</p>
+<div class="card-grid col3">
+<div class="card purple-top"><h4>🚪 Cluster 1 — Access and Permission Barriers</h4><p>Physical permission slip as the primary access barrier. Admin office bottleneck that delays care before it begins. Geographic invisibility of the clinic to new students. The burden of access falling entirely on the patient at their weakest moment.</p></div>
+<div class="card teal-top"><h4>📁 Cluster 2 — Patient Data and Medical Records</h4><p>Zero medical history accessible during consultations. Allergy records collected at enrollment but never stored in a clinically accessible system. Enrollment health data that is administratively captured and clinically invisible. Doctors making prescribing decisions without patient history.</p></div>
+<div class="card purple-top"><h4>🔗 Cluster 3 — Referral Chain Fragmentation</h4><p>The patient functioning as a human courier service between facilities. No digital communication existing between the university clinic, imaging hospitals, and iMove at any stage. The return trip requirement for session plan approvals. Total invisibility of referral status to the patient.</p></div>
+<div class="card teal-top"><h4>📍 Cluster 4 — Distance and Accessibility</h4><p>iMove located 40 to 50 minutes from campus with no university transport provision. International students given handwritten addresses in Arabic with no map or guidance. Injured students required to physically travel for administrative steps. Treatment dropout caused directly by the travel barrier.</p></div>
+<div class="card purple-top"><h4>🔒 Cluster 5 — Clinic Operations and Patient Safety</h4><p>Complete absence of triage at the clinic entrance creating genuine emergency risk. Prescription forgery and medication misuse risk from handwritten unverified prescriptions. Visit frequency abuse detectable only through staff memory. ER doctor treating unconscious patients with zero data.</p></div>
+<div class="card teal-top"><h4>📢 Cluster 6 — Information Visibility and Communication</h4><p>No queue displays, wait time estimates, or status information anywhere in the clinic. No onboarding process making the clinic known to new students. No status updates for students tracking their referral progress. No digital channel of any kind between the clinic and its users.</p></div>
+</div>
+</section>
+
+<section id="insights">
+<h2 class="section-heading">7 Key Insights from the Research</h2>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">Insight 1:</strong> The system burdens patients most at the exact moment they are least capable of carrying that burden — when they are sick, injured, or in pain. The permission slip is collected at the point of maximum need and minimum capacity.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">Insight 2:</strong> Doctors work blind not by necessity but by design failure. The health data collected at enrollment exists in a university administrative system — it has never been made accessible to the clinical system. This is not a missing data problem but an integration failure.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">Insight 3:</strong> The referral chain treats the patient as a human courier service. Every document travels physically with the patient between every facility — not because digital alternatives are unavailable, but because no one has created the integration to make them work.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">Insight 4:</strong> The iMove distance is a genuine clinical barrier — not an inconvenience. Dr. Badr directly confirmed that patients discontinue physiotherapy treatment specifically because of the 40 to 50 minute travel requirement. This is a measurable clinical outcome failure caused by geography.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">Insight 5:</strong> The clinic is functionally invisible to new students. 16.7% of enrolled students never visit despite potentially needing care. No signs, no digital presence, no onboarding — the clinic requires prior knowledge to find and prior knowledge to use.</div></div>
+<div class="insight"><span class="insight-icon">⚠️</span><div><strong style="color:var(--red);">Insight 6:</strong> The absence of triage creates a confirmed and recurring clinical safety risk. Dr. Dabour confirmed that emergencies join the general queue. Dr. Amr confirmed that he treats unconscious patients with zero data. This is not a theoretical risk but a documented operational reality.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--purple3);">Insight 7:</strong> Every stakeholder in the system knows it is broken. Dr. Dabour, Dr. Badr, the receptionist, the coach, and the students all articulate its failures clearly and fluently. The problem is not awareness — it is the absence of tools and authority to fix it.</div></div>
+</section>
+
+<section id="hmw">
+<h2 class="section-heading">How Might We — 12 Ideation Questions</h2>
+<p class="body">From the 6 affinity clusters and 7 key insights, 12 How Might We questions were generated to frame the design opportunities as open-ended challenges that invite creative solutions. These questions drove the ideation session that produced the feature set of the final system.</p>
+<div class="hmw-grid">
+<div class="hmw-item"><span class="q">HMW</span>let a sick student request a clinic visit without leaving their location?</div>
+<div class="hmw-item"><span class="q">HMW</span>give every doctor instant access to a full patient medical profile before consultation?</div>
+<div class="hmw-item"><span class="q">HMW</span>permanently record patient allergies visible to every doctor at every touchpoint?</div>
+<div class="hmw-item"><span class="q">HMW</span>digitalise the referral chain so nothing is paper-carried by the patient?</div>
+<div class="hmw-item"><span class="q">HMW</span>eliminate the return trip required to approve iMove session plans?</div>
+<div class="hmw-item"><span class="q">HMW</span>make the clinic visible and accessible to every new student from their first day?</div>
+<div class="hmw-item"><span class="q">HMW</span>create a triage system that identifies emergencies before they reach the queue?</div>
+<div class="hmw-item"><span class="q">HMW</span>give the ER doctor critical patient data for unconscious arrivals instantly?</div>
+<div class="hmw-item"><span class="q">HMW</span>reduce total clinic visit time from 2 hours to under 30 minutes?</div>
+<div class="hmw-item"><span class="q">HMW</span>flag unusual visit patterns without stigmatising legitimate users?</div>
+<div class="hmw-item"><span class="q">HMW</span>give students full real-time visibility into their treatment journey at every stage?</div>
+<div class="hmw-item"><span class="q">HMW</span>notify a coach automatically when their player is medically cleared to return to sport?</div>
+</div>
+</section>
+
+<section id="problem-statement">
+<h2 class="section-heading">Core Problem Statement</h2>
+<div style="background:linear-gradient(135deg,rgba(123,47,212,.15),rgba(11,191,168,.1));border:1px solid rgba(123,47,212,.3);border-radius:16px;padding:32px 36px;margin:20px 0;max-width:960px;">
+<p style="font-size:20px;line-height:1.8;font-style:italic;color:var(--white);">"The university clinic ecosystem operates as a fragmented, paper-dependent, and information-blind system that places the full burden of coordination on the patient at every stage of their care journey — while doctors make critical decisions without any prior patient data, emergencies go unrecognised at the entrance, and the entire healthcare ecosystem remains invisible to the students who need it most."</p>
+</div>
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">83.3%</div><div class="stat-label">wait time dissatisfaction</div></div>
+<div class="stat-box"><div class="stat-num">58.3%</div><div class="stat-label">record-keeping top priority</div></div>
+<div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">open to digital booking</div></div>
+<div class="stat-box"><div class="stat-num">6+</div><div class="stat-label">trips for physiotherapy</div></div>
+<div class="stat-box"><div class="stat-num">Zero</div><div class="stat-label">patient history for doctors</div></div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 3 -->
+<section id="phase3">
+<div class="phase-badge">Phase 3</div>
+<h2 class="phase-title">Phase 3 — Storyboard & Low-Fi Prototype</h2>
+<p class="phase-intro">Phase 3 translated the research insights and design opportunities from Phase 2 into the first tangible representations of the proposed solution. Three storyboards were produced before any screen design began, followed by 12 hand-drawn low-fidelity wireframes covering the complete application.</p>
+</section>
+
+<section id="storyboards">
+<h2 class="section-heading">Storyboards — 3 Current vs Future State Narratives</h2>
+<p class="body">Three storyboards were produced in a two-part format showing the current painful experience alongside the improved future experience with the proposed system. The two-part format was chosen deliberately to anchor every design decision in a real observed pain point and communicate the design value proposition clearly to both the design team and external stakeholders.</p>
+
+<div class="sub-heading">Storyboard 1 — Nour's Clinic Visit</div>
+<div class="card-grid col2">
+<div class="card red-top">
+<h4>😔 Current State</h4>
+<ul class="bullet-list">
+<li>Wakes up with a sore throat and decides to visit the clinic</li>
+<li>Limps to the admin office and waits in queue for a permission slip</li>
+<li>Walks to the clinic and joins the unorganised waiting queue</li>
+<li>Doctor has no allergy information on file — near-miss prescription danger</li>
+<li>Nour verbally corrects the doctor before the wrong medication is prescribed</li>
+<li>Waits at the pharmacy for manual dispensing of the handwritten prescription</li>
+<li>Leaves the clinic 2 hours after arriving — exhausted, allergy still unrecorded</li>
+</ul>
+</div>
+<div class="card green-top">
+<h4>✅ Future State — ClinicConnect</h4>
+<ul class="bullet-list">
+<li>Wakes up sick — opens the ClinicConnect app from bed</li>
+<li>Submits a digital clinic request with symptoms in 2 minutes</li>
+<li>Receives queue ticket A-07 with estimated wait of 18 minutes</li>
+<li>Doctor opens her file — penicillin allergy flagged in red before she enters</li>
+<li>Correct safe prescription prepared without any verbal declaration needed</li>
+<li>Leaves the clinic after 25 minutes — safe, satisfied, allergy permanently recorded</li>
+</ul>
+</div>
+</div>
+
+<div class="sub-heading">Storyboard 2 — Emergency Triage</div>
+<div class="card-grid col2">
+<div class="card red-top">
+<h4>😔 Current State</h4>
+<ul class="bullet-list">
+<li>Student collapses near the library during lectures</li>
+<li>Friends carry him to the clinic</li>
+<li>No triage system — he joins the general queue unconscious</li>
+<li>ER doctor opens a completely empty medical record</li>
+<li>Makes life-or-death treatment decisions with absolutely zero patient data</li>
+<li>No blood type, no allergies, no medication history available</li>
+<li>Family located manually 40 minutes after arrival</li>
+</ul>
+</div>
+<div class="card green-top">
+<h4>✅ Future State — ClinicConnect</h4>
+<ul class="bullet-list">
+<li>Triage display at the clinic entrance fast-tracks the emergency to the ER instantly</li>
+<li>ER doctor scans the student's ID</li>
+<li>Full medical profile loads — blood type A+, penicillin allergy, current medications</li>
+<li>Correct treatment begins immediately based on accurate, real data</li>
+<li>Emergency contact auto-notified within 2 minutes of arrival</li>
+<li>Full treatment record saved automatically for the patient's future care</li>
+</ul>
+</div>
+</div>
+
+<div class="sub-heading">Storyboard 3 — Ahmed's Physiotherapy Pathway</div>
+<div class="card-grid col2">
+<div class="card red-top">
+<h4>😔 Current State — 6 trips · 3 days</h4>
+<ul class="bullet-list">
+<li>Falls during football training — knee injury</li>
+<li>Limps to the admin office for a permission slip</li>
+<li>Doctor writes a handwritten X-ray referral</li>
+<li>Travels to an external imaging hospital while injured</li>
+<li>Returns with X-ray results to see the doctor again</li>
+<li>Doctor writes a handwritten iMove referral</li>
+<li>Travels 40 to 50 minutes to iMove Smouha in pain</li>
+<li>iMove staff receive no advance information — Ahmed re-explains everything</li>
+<li>Session plan requires university approval — another return trip</li>
+<li>First session begins 3 days after the original injury</li>
+</ul>
+</div>
+<div class="card green-top">
+<h4>✅ Future State — Same day · On campus</h4>
+<ul class="bullet-list">
+<li>Falls during football training — knee injury</li>
+<li>Opens the ClinicConnect app from the pitch — digital permission instant</li>
+<li>Sees the doctor — referral sent digitally to the on-campus physio room</li>
+<li>Ahmed walks to the campus physiotherapy room between classes</li>
+<li>Physiotherapist has Ahmed's full profile ready before he arrives</li>
+<li>No re-explanation needed — treatment begins immediately</li>
+<li>First session same day as the injury</li>
+<li>Coach automatically notified when Ahmed receives medical clearance to play</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="lowfi">
+<h2 class="section-heading">Low-Fidelity Prototype — 12 Hand-Drawn Screens</h2>
+<p class="body">Following the storyboards, 12 interface screens were sketched by hand across 3 sheets before any digital tool was used. Hand-drawn wireframes were chosen deliberately to keep design decisions focused on structure, content hierarchy, and workflow rather than visual aesthetics. By working on paper, the team remained anchored to user needs and avoided premature commitment to visual solutions.</p>
+
+<div class="sub-heading">Sheet 1 — Student-Facing Screens (5 screens)</div>
+<div class="card-grid col2">
+<div class="card teal-top"><h4>Screen 1 — Home Screen</h4><p>Avatar and name at the top. Four main action buttons stacked vertically: Request Clinic Visit as a filled primary button, with My Health Profile, My Referrals, and Contracted Facilities as outlined secondary buttons. A Current Status card showing any active visit or referral. A persistent bottom navigation bar with Home, Visits, Profile, and Map tabs.</p></div>
+<div class="card purple-top"><h4>Screen 2 — Permission Request</h4><p>Header bar with back arrow and title. A short text input for the main symptom. A larger textarea for detailed symptom description. A three-option urgency selector — Routine, Moderate, and Urgent — with the selected option shown in a filled darker style. A Submit Request button at the bottom.</p></div>
+<div class="card teal-top"><h4>Screen 3 — Confirmation Ticket</h4><p>A large checkmark circle at the top. An Approved label. A dashed-border ticket card containing the queue number A-07 as the most prominent element, followed by the assigned doctor, estimated wait time, and clinic room. A View Directions on Map button at the bottom.</p></div>
+<div class="card purple-top"><h4>Screen 4 — Health Profile</h4><p>An allergy warning box at the very top of the screen — the first visible element after the header — shown in a distinctly darker style with a warning symbol and the text Allergy: Penicillin. Below it: avatar, name, and four information cards for basic info, current medications, visit history, and emergency contact.</p></div>
+</div>
+<div class="card teal-top" style="max-width:960px;margin:12px 0;">
+<h4>Screen 5 — Contracted Facilities Map</h4>
+<p>A large grey map placeholder at the top. Three facility cards listing AAST Clinic on campus, iMove Smouha with a 40-minute distance indicator and a Book Now button, and Louran Hospital with a Directions button. A row of filter tabs — All, Clinic, Imaging, Physiotherapy — above the facility cards.</p>
+</div>
+
+<div class="sub-heading">Sheet 2 — Physiotherapy Referral Screens (3 screens)</div>
+<div class="card-grid col3">
+<div class="card teal-top"><h4>Screen 6 — Referral Tracker</h4><p>A vertical five-step progress list connected by a line. Steps 1 through 3 completed with checkmarks. Step 4 as the current active step. Step 5 as a future step with lighter styling. A progress summary card with a progress bar showing 3 of 8 sessions. A Book Next Session button at the bottom.</p></div>
+<div class="card purple-top"><h4>Screen 7 — Session Booking</h4><p>A facility tag identifying the iMove campus room. A 3×2 grid of time slot boxes for Monday and Wednesday sessions. One slot shown as selected with a thick border. Two slots shown as taken in light grey. A session notes card. A session progress indicator. A Confirm Booking and a Cancel Booking button.</p></div>
+<div class="card teal-top"><h4>Screen 8 — Notifications</h4><p>Five notification cards stacked vertically with varying grey shades indicating different notification types. Each card contains a dot indicator, notification text, sub-description, and timestamp. The medical clearance card uses the darkest shade to draw attention as the most important notification in the list.</p></div>
+</div>
+
+<div class="sub-heading">Sheet 3 — Doctor and Clinic Staff Screens (4 screens)</div>
+<div class="card-grid col2">
+<div class="card teal-top"><h4>Screen 9 — Doctor Dashboard</h4><p>A dark header containing the doctor's name, greeting, and three stat boxes showing patient count, pending referrals, and flagged visits. Below: a flag alert box, a Today's Queue section with three patient cards containing ticket badges and urgency labels, a pending referrals section, and an Open Next Patient button.</p></div>
+<div class="card purple-top"><h4>Screen 10 — Patient Profile</h4><p>The allergy warning as the first visible element below the header — a dark box with warning symbol reading Allergy: Penicillin. The patient's avatar followed by four information cards. Two side-by-side action buttons: Send Prescription filled dark on the left, Send Referral outlined on the right.</p></div>
+<div class="card teal-top"><h4>Screen 11 — Digital Referral</h4><p>A form with four inputs: patient name, referral type selector with Imaging and Physiotherapy options, facility name, and a clinical notes textarea. A priority selector with Routine, Urgent, and Emergency options. A Send Referral Digitally button that transmits the referral without generating any paper document.</p></div>
+<div class="card purple-top"><h4>Screen 12 — Triage Entrance Display</h4><p>Designed for a large entrance display screen rather than a mobile device. A dark background with three large stacked colour blocks: Emergency in darkest grey with Immediate label, Urgent in medium grey with a 15-minute wait time, and Routine in lightest grey with a 35-minute wait time. Each block has symptom examples and check-in instructions.</p></div>
+</div>
+
+<div class="sub-heading">5 Key Design Decisions Made at Low-Fi Stage</div>
+<ul class="num-list">
+<li><span class="n">01</span><strong style="color:var(--teal2);">Allergy alert fixed at the top of every patient-facing screen.</strong> Based on the critical research finding that Nour's allergy had never been recorded despite multiple visits, the allergy warning was established as the topmost element on every patient file screen — a decision that was non-negotiable from a clinical safety standpoint.</li>
+<li><span class="n">02</span><strong style="color:var(--teal2);">Color used only for semantic meaning, never for decoration.</strong> Red for danger and emergency, orange for moderate urgency, green for safe and clear, blue for information. This principle was carried forward into every subsequent design phase.</li>
+<li><span class="n">03</span><strong style="color:var(--teal2);">Ticket number as the largest, most prominent element on the confirmation screen.</strong> Driven by the insight that the permission ticket is the student's primary anxiety reducer — once they have a queue number, they know their place is secured and they can rest.</li>
+<li><span class="n">04</span><strong style="color:var(--teal2);">Triage display designed as a standalone public-facing screen.</strong> Its layout — three large full-width colour blocks — was designed to be legible from several metres away. This is a fundamentally different design constraint from a mobile interface and required a separate design approach.</li>
+<li><span class="n">05</span><strong style="color:var(--teal2);">Bottom navigation bar persistent across every student-facing screen.</strong> Following the observation in early sketches that the navigation bar appeared inconsistently across screens, it was established at this stage that the bar must appear identically on every student screen without exception.</li>
+</ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 4 -->
+<section id="phase4">
+<div class="phase-badge red">Phase 4</div>
+<h2 class="phase-title">Phase 4 — Heuristic Evaluation</h2>
+<p class="phase-intro">A heuristic evaluation was conducted on the low-fidelity prototype before any digital design work began. The evaluation used Nielsen's 10 Usability Heuristics and identified 28 violations across all 10 heuristics. Catching these issues at the paper prototype stage meant they could be corrected before significant time was invested in high-fidelity design.</p>
+</section>
+
+<section id="violations">
+<h2 class="section-heading">28 Violations — Complete Summary</h2>
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num" style="color:var(--red);">4</div><div class="stat-label">Catastrophic — Severity 4<br>Must fix before launch</div></div>
+<div class="stat-box"><div class="stat-num" style="color:var(--amber);">10</div><div class="stat-label">Major — Severity 3<br>High priority fixes</div></div>
+<div class="stat-box"><div class="stat-num" style="color:var(--teal2);">11</div><div class="stat-label">Minor — Severity 2<br>Medium priority</div></div>
+<div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Cosmetic — Severity 1<br>Fix if time permits</div></div>
+</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>ID</th><th>Heuristic</th><th>Violation</th><th>Severity</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">V1.1</td><td>Visibility of system status</td><td>No loading or processing feedback after permission form submission</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V1.2</td><td>Visibility of system status</td><td>Static queue number — no real-time update as queue progresses</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-teal">V2.1</td><td>Match with real world</td><td>Medical terminology inaccessible to first-year or international students</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-teal">V2.2</td><td>Match with real world</td><td>Word "triage" unfamiliar to general student users</td><td><span class="badge badge-green">Cosmetic 1</span></td></tr>
+<tr><td class="col-teal">V3.1</td><td>User control and freedom</td><td>No back button or cancel option visible on the permission request form</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V3.2</td><td>User control and freedom</td><td>No ability to cancel or reschedule a booked physiotherapy session</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V4.1</td><td>Consistency and standards</td><td>Inconsistent button styling — primary and secondary actions not visually distinguished</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-teal">V4.2</td><td>Consistency and standards</td><td>Inconsistent labelling — same destination called different names on different screens</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-teal">V4.3</td><td>Consistency and standards</td><td>Navigation tab bar absent on several inner screens</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-red">V5.1</td><td>Error prevention</td><td>No validation on the permission request form — empty form can be submitted</td><td><span class="badge badge-red">Critical 4</span></td></tr>
+<tr><td class="col-teal">V5.2</td><td>Error prevention</td><td>No confirmation step before a session booking is finalised</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-red">V5.3</td><td>Error prevention</td><td>Health profile allows submission with blood type and allergy fields empty</td><td><span class="badge badge-red">Critical 4</span></td></tr>
+<tr><td class="col-red">V6.1</td><td>Recognition over recall</td><td>Allergy alert scrolls out of view when doctor scrolls to prescription section</td><td><span class="badge badge-red">Critical 4</span></td></tr>
+<tr><td class="col-teal">V6.2</td><td>Recognition over recall</td><td>Selected urgency level not shown on the confirmation screen for verification</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-red">V7.1</td><td>Flexibility and efficiency</td><td>No persistent emergency access button from any inner screen</td><td><span class="badge badge-red">Critical 4</span></td></tr>
+<tr><td class="col-teal">V7.2</td><td>Flexibility and efficiency</td><td>Returning students must re-enter identical information at every visit</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V8.1</td><td>Aesthetic and minimalist</td><td>Doctor dashboard shows too much information simultaneously during active clinic</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-teal">V9.1</td><td>Error recovery</td><td>No error state designed for failed or rejected permission requests</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V9.2</td><td>Error recovery</td><td>Form fields show no inline error messages indicating what needs to be fixed</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V10.1</td><td>Help and documentation</td><td>No onboarding tutorial or first-use guidance for new students</td><td><span class="badge badge-amber">Major 3</span></td></tr>
+<tr><td class="col-teal">V10.2</td><td>Help and documentation</td><td>No help section or FAQ accessible from within the application</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+<tr><td class="col-teal">V10.3</td><td>Help and documentation</td><td>No language toggle or multilingual support for international students</td><td><span class="badge badge-purple">Minor 2</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="critical-fixes">
+<h2 class="section-heading">4 Catastrophic Violations — Fixed Before High-Fi</h2>
+<div class="card-grid col2">
+<div class="card red-top">
+<h4>CF1 — No Form Validation (V5.1)</h4>
+<p>A student could submit a completely empty permission request form. A sick, distressed, or cognitively impaired user could reach the clinic with zero symptom information — doctors receive nothing to prepare with and the clinical encounter begins in an information vacuum. This is the most fundamental functional failure in the primary user task.</p>
+<div class="info-box green" style="margin-top:12px;">✅ Fix: Required field markers on all mandatory inputs. Submit button disabled until all required fields contain content. Inline red error messages appear directly below each empty field indicating exactly what is missing and why it is needed.</div>
+</div>
+<div class="card red-top">
+<h4>CF2 — Empty Critical Profile Fields (V5.3)</h4>
+<p>Students could complete the health profile onboarding without entering blood type or allergy information. This creates a dangerous gap in the patient's clinical record from enrollment day — meaning Dr. Amr's scenario of treating an unconscious patient with zero data would persist even with the new system in place.</p>
+<div class="info-box green" style="margin-top:12px;">✅ Fix: Blood type marked as a mandatory field that cannot be skipped. Allergy section requires either an explicit allergy entry or a confirmed selection of "No known allergies" before the onboarding can proceed. Neither field can be left empty or bypassed.</div>
+</div>
+<div class="card red-top">
+<h4>CF3 — Allergy Alert Scrolls Away (V6.1)</h4>
+<p>The allergy warning appears at the top of the patient file screen when the doctor first opens it. However, when the doctor scrolls down to the prescription section to write the prescription — the exact moment when allergy information is most clinically relevant — the warning has scrolled completely out of view. This is the digital equivalent of the current paper system's failure.</p>
+<div class="info-box green" style="margin-top:12px;">✅ Fix: The allergy alert banner is implemented as a sticky fixed element that remains visible at the top of the screen at all times regardless of scroll position. It cannot be dismissed, minimised, or scrolled past during any patient file interaction.</div>
+</div>
+<div class="card red-top">
+<h4>CF4 — No Emergency Access (V7.1)</h4>
+<p>A student who opens the app on any inner screen and then experiences a sudden medical emergency — for example, while checking their referral tracker or browsing the facilities map — has no way to access emergency services quickly without navigating back to the home screen. In a genuine emergency, every additional step costs time.</p>
+<div class="info-box green" style="margin-top:12px;">✅ Fix: A persistent red emergency button is fixed in the top right corner of every single screen in the application. Tapping it bypasses all navigation and immediately triggers the emergency fast-track flow — providing critical patient data to the ER doctor and notifying emergency contacts in a single action.</div>
+</div>
+</div>
+</section>
+
+<section id="walkthrough">
+<h2 class="section-heading">Cognitive Walkthrough — Permission Request Task</h2>
+<p class="body">A cognitive walkthrough was conducted on the most critical user task: a first-time student requesting a clinic visit. The walkthrough evaluates whether a new user can successfully complete the task by stepping through each action and asking four questions: will they know what to do, notice the correct action, understand it achieves their goal, and understand the feedback?</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Step</th><th>Action</th><th>Pass/Fail</th><th>Issue Identified</th><th>Fix Applied</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">1</td><td>Open app for first time</td><td><span class="badge badge-red">FAIL</span></td><td>No onboarding — user does not understand what the app is for or how to start</td><td>3-screen onboarding carousel added for first-time users</td></tr>
+<tr><td class="col-teal">2</td><td>Tap Request clinic visit</td><td><span class="badge badge-green">PASS</span></td><td>Button is prominent, clearly labelled, and the first visible action on the home screen</td><td>No change required</td></tr>
+<tr><td class="col-teal">3</td><td>Fill in symptom field</td><td><span class="badge badge-green">PASS</span></td><td>Standard text input — immediately recognisable interaction pattern for all users</td><td>No change required</td></tr>
+<tr><td class="col-teal">4</td><td>Select urgency level</td><td><span class="badge badge-red">FAIL</span></td><td>User unsure what counts as moderate versus urgent — labels are too abstract without context</td><td>Plain-language symptom examples added under each urgency option</td></tr>
+<tr><td class="col-teal">5</td><td>Tap Submit</td><td><span class="badge badge-red">FAIL</span></td><td>No loading feedback between submission and confirmation — user cannot tell if submission worked</td><td>Loading indicator added between submission and confirmation screen</td></tr>
+<tr><td class="col-teal">6</td><td>View confirmation ticket</td><td><span class="badge badge-green">PASS</span></td><td>Queue number A-07 is prominent and clearly communicates successful submission</td><td>No change required</td></tr>
+<tr><td class="col-teal">7</td><td>Tap View on map</td><td><span class="badge badge-green">PASS</span></td><td>Navigation to facilities map is intuitive and the button label is explicit</td><td>No change required</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 5 -->
+<section id="phase5">
+<div class="phase-badge">Phase 5</div>
+<h2 class="phase-title">Phase 5 — Mid-Fidelity & High-Fidelity Prototype</h2>
+<p class="phase-intro">Phase 5 translated the validated low-fidelity structure into two levels of digital prototype — a greyscale mid-fidelity prototype to validate layout and navigation, followed by a fully-designed high-fidelity prototype ready for usability testing.</p>
+</section>
+
+<section id="design-system">
+<h2 class="section-heading">Design System</h2>
+<p class="body">Before building the high-fidelity prototype, a complete design system was established to ensure visual coherence across all 12 screens and all three user groups — students, doctors, and the public triage display.</p>
+
+<div class="sub-heading">Colour Palette</div>
+<div class="swatch-row">
+<div class="swatch-item"><div class="swatch" style="background:#0BBFA8;"></div><div class="swatch-info"><strong>#0BBFA8 — Primary Teal</strong><span>All primary action buttons, active states, active navigation tabs, key interactive elements. Chosen because teal is universally associated with healthcare, trust, and calm — and is visually distinct from all urgency colours.</span></div></div>
+<div class="swatch-item"><div class="swatch" style="background:#0D9488;"></div><div class="swatch-info"><strong>#0D9488 — Dark Teal</strong><span>Hover and pressed states on teal elements. Header accents on student screens. Creates a clear visual hierarchy between active and interactive states.</span></div></div>
+<div class="swatch-item"><div class="swatch" style="background:#0F172A;border:1px solid rgba(255,255,255,.15);"></div><div class="swatch-info"><strong>#0F172A — Dark Navy</strong><span>The doctor dashboard header — visually distinguishes the clinical staff experience from the student-facing interface. Any user opening a doctor screen can instantly identify they are in a different part of the system.</span></div></div>
+<div class="swatch-item"><div class="swatch" style="background:#EF4444;"></div><div class="swatch-info"><strong>#EF4444 — Emergency Red</strong><span>Allergy alerts, emergency triage block, emergency fast-track button, critical danger states. Red is universally understood as danger and requires no additional labelling to communicate urgency.</span></div></div>
+<div class="swatch-item"><div class="swatch" style="background:#F59E0B;"></div><div class="swatch-info"><strong>#F59E0B — Warning Amber</strong><span>Moderate urgency states, in-progress referral steps, pending items. Part of the traffic light system used in both the urgency selector and the triage display.</span></div></div>
+<div class="swatch-item"><div class="swatch" style="background:#10B981;"></div><div class="swatch-info"><strong>#10B981 — Success Green</strong><span>Medical clearance notifications, completed referral steps, safe prescription outcomes. The completion colour in the triage traffic light system.</span></div></div>
+<div class="swatch-item"><div class="swatch" style="background:#F8FAFC;border:1px solid rgba(0,0,0,.12);"></div><div class="swatch-info"><strong>#F8FAFC — Background</strong><span>All screen backgrounds. Clean, light surface that allows white cards and coloured elements to stand clearly forward using the figure-ground Gestalt principle.</span></div></div>
+</div>
+
+<div class="sub-heading">Typography</div>
+<div class="card" style="max-width:700px;">
+<h4>Typeface — Inter</h4>
+<div style="font-size:20px;font-weight:600;margin-bottom:6px;color:var(--white);">20px — Screen Titles / 500 weight</div>
+<div style="font-size:17px;font-weight:500;margin-bottom:6px;color:rgba(240,244,255,.85);">17px — Section Headings / 500 weight</div>
+<div style="font-size:15px;margin-bottom:6px;color:rgba(240,244,255,.7);">15px — Body text, card content / 400 weight</div>
+<div style="font-size:13px;color:var(--dim);">13px — Labels, captions, timestamps / 400 weight</div>
+</div>
+
+<div class="sub-heading">Frame Specification</div>
+<p class="body">All 12 screens designed at the standard iPhone 14 frame size of 390 × 844 pixels. Horizontal padding of 20 pixels on each side. Card corner radius of 12 pixels. Button corner radius of 8 pixels. Minimum touch target size of 44 × 44 pixels on all interactive elements.</p>
+</section>
+
+<section id="midfi">
+<h2 class="section-heading">Mid-Fidelity Prototype</h2>
+<p class="body">The mid-fidelity prototype was built entirely in Figma using a greyscale design language. Its purpose was to validate the information architecture, screen flow, content hierarchy, and interaction logic of the system before committing to any visual design decisions. By working in greyscale, the team was forced to use layout and typography — rather than colour — to communicate hierarchy and importance.</p>
+<div class="card-grid col3">
+<div class="card teal-top"><h4>Section 1 — Student Screens (8)</h4><p>Home Screen · Permission Request · Confirmation Ticket · Health Profile · Contracted Facilities Map · Referral Tracker · Session Booking · Notifications</p></div>
+<div class="card purple-top"><h4>Section 2 — Doctor and Staff Screens (3)</h4><p>Doctor Dashboard · Patient Profile · Digital Referral Form</p></div>
+<div class="card teal-top"><h4>Section 3 — Standalone Display (1)</h4><p>Triage Entrance Display — designed as a public large-screen display, not a mobile screen</p></div>
+</div>
+<div class="info-box teal">✅ All 15 heuristic fixes were applied before building the mid-fi prototype. The prototype was made fully clickable with prototype connections between all screens — enabling a complete walkthrough of every user flow.</div>
+</section>
+
+<section id="hifi">
+<h2 class="section-heading">High-Fidelity Prototype</h2>
+<p class="body">The high-fidelity prototype was built directly on top of the validated mid-fidelity structure. Every layout decision, screen flow, and content position was preserved. The high-fidelity layer added the full design system — colour, typography, iconography, visual hierarchy, and refined spacing — to produce screens representing the final intended appearance of the AAST ClinicConnect application.</p>
+
+<div class="sub-heading">5 Key Visual Design Decisions</div>
+<ul class="num-list">
+<li><span class="n">01</span><strong style="color:var(--teal2);">Teal as the primary brand colour.</strong> Teal is widely associated with healthcare, calm, and trust. It is visually distinct from the red and amber used for urgency states, ensuring that primary actions are never confused with alerts or warnings regardless of where they appear on screen.</li>
+<li><span class="n">02</span><strong style="color:var(--teal2);">Red allergy alert implemented as a sticky element on all patient screens.</strong> The allergy alert uses a red background, red border, and dark red text on all doctor-facing patient file screens. It cannot be dismissed, minimised, or scrolled past — directly addressing catastrophic violation CF3 from the heuristic evaluation.</li>
+<li><span class="n">03</span><strong style="color:var(--teal2);">Dark navy header for all doctor-facing screens.</strong> The dark navy header visually distinguishes the clinical staff experience from the student experience. A student accidentally opening a doctor screen would immediately recognise they are in a different part of the system — preventing navigation errors in a shared device environment.</li>
+<li><span class="n">04</span><strong style="color:var(--teal2);">Traffic light colour system for the triage display.</strong> The triage display uses red, amber, and green — the universally understood traffic light priority system. Any person arriving at the clinic can identify their urgency category within seconds without reading any text, making the display accessible to students of all language backgrounds and literacy levels.</li>
+<li><span class="n">05</span><strong style="color:var(--teal2);">Vertical timeline for the referral tracker.</strong> The referral tracker was designed as a vertical connected timeline rather than a list or card grid, because it communicates sequence and progress simultaneously. The use of filled circles for completed steps, an active-bordered circle for the current step, and empty outlined circles for future steps creates an immediately readable progress indicator requiring no legend.</li>
+</ul>
+
+<div class="sub-heading">Prototype Navigation Map — 27 Connections</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>From Screen</th><th>Element</th><th>Navigates To</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">01 Home</td><td>Request clinic visit button</td><td>02 Permission Request</td></tr>
+<tr><td class="col-teal">01 Home</td><td>My health profile button</td><td>04 Health Profile</td></tr>
+<tr><td class="col-teal">01 Home</td><td>My referrals button</td><td>06 Referral Tracker</td></tr>
+<tr><td class="col-teal">01 Home</td><td>Contracted facilities button</td><td>05 Facilities Map</td></tr>
+<tr><td class="col-teal">02 Permission Request</td><td>Submit request button</td><td>03 Confirmation Ticket</td></tr>
+<tr><td class="col-teal">02 Permission Request</td><td>Back arrow</td><td>01 Home</td></tr>
+<tr><td class="col-teal">03 Confirmation Ticket</td><td>View on map button</td><td>05 Facilities Map</td></tr>
+<tr><td class="col-teal">05 Facilities Map</td><td>AAST Clinic Visit button</td><td>02 Permission Request</td></tr>
+<tr><td class="col-teal">05 Facilities Map</td><td>iMove Book button</td><td>07 Session Booking</td></tr>
+<tr><td class="col-teal">06 Referral Tracker</td><td>Book next session button</td><td>07 Session Booking</td></tr>
+<tr><td class="col-teal">07 Session Booking</td><td>Confirm booking button</td><td>08 Notifications</td></tr>
+<tr><td class="col-teal">07 Session Booking</td><td>Cancel booking link</td><td>06 Referral Tracker</td></tr>
+<tr><td class="col-teal">08 Notifications</td><td>Sessions remaining card</td><td>07 Session Booking</td></tr>
+<tr><td class="col-purple">09 Doctor Dashboard</td><td>Open next patient button</td><td>10 Patient Profile</td></tr>
+<tr><td class="col-purple">09 Doctor Dashboard</td><td>Any queue item card</td><td>10 Patient Profile</td></tr>
+<tr><td class="col-purple">10 Patient Profile</td><td>Send referral button</td><td>11 Digital Referral</td></tr>
+<tr><td class="col-purple">10 Patient Profile</td><td>Send prescription button</td><td>09 Doctor Dashboard</td></tr>
+<tr><td class="col-purple">11 Digital Referral</td><td>Send referral digitally button</td><td>09 Doctor Dashboard</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="triage-design">
+<h2 class="section-heading">Triage Entrance Display — Key Screen Design</h2>
+<p class="body">The triage entrance display is a standalone public-facing screen designed to be shown on a large monitor at the clinic entrance rather than on a mobile device. Its layout was designed to be legible from a distance of several metres and instantly understandable without any medical knowledge.</p>
+<div class="triage-row">
+<div class="triage-block emergency">
+<div class="triage-dot"></div>
+<div class="triage-title">🚨 Emergency — Go to ER now</div>
+<div class="triage-time">Immediate</div>
+<div class="triage-desc">Chest pain · Loss of consciousness · Severe allergic reaction · Difficulty breathing · Fainting · Serious injury</div>
+</div>
+<div class="triage-block urgent">
+<div class="triage-dot"></div>
+<div class="triage-title">⚠️ Urgent — See doctor soon</div>
+<div class="triage-time">~15 min</div>
+<div class="triage-desc">High fever · Severe pain · Significant injury requiring prompt attention · Acute illness</div>
+</div>
+<div class="triage-block routine">
+<div class="triage-dot"></div>
+<div class="triage-title">✅ Routine — Join the queue</div>
+<div class="triage-time">~35 min</div>
+<div class="triage-desc">Cold · Cough · Prescription renewal · Follow-up visit · Minor injury · General checkup</div>
+</div>
+</div>
+<div class="info-box teal">⚡ Average comprehension time in usability testing: 13 seconds. All 5 test participants correctly read and understood the triage display — the only task with a 100% success rate across all participant groups.</div>
+</section>
+
+<section id="gestalt">
+<h2 class="section-heading">Gestalt Principles — 5 Applied</h2>
+<div class="insight"><span class="insight-icon">📦</span><div><strong style="color:var(--teal2);">Proximity:</strong> Related information is grouped inside cards with tight internal spacing of 8 pixels between elements and wider gaps of 12 to 16 pixels between cards. Users instantly understand which elements belong together without reading every label. Applied consistently on the health profile screen, doctor dashboard queue items, facility listings, and notification cards. The user's cognitive load is significantly reduced because grouping is communicated spatially rather than through text labels.</div></div>
+<div class="insight"><span class="insight-icon">🎨</span><div><strong style="color:var(--teal2);">Similarity:</strong> All primary action buttons throughout the application share the same visual treatment — filled teal background, white text, 8 pixel corner radius, and 44 pixel height. Whether on the home screen, the permission request form, or the referral tracker, a user who has learned that a filled teal button means the primary action will instantly recognise every primary action in the entire app. All outlined secondary buttons share the same outlined style. Users learn the visual language once and apply it everywhere.</div></div>
+<div class="insight"><span class="insight-icon">➡️</span><div><strong style="color:var(--teal2);">Continuity:</strong> The referral tracker uses a continuous vertical line connecting all five steps — the eye naturally follows this line from Step 1 at the top to Step 5 at the bottom, perceiving the steps as a sequential process rather than an unrelated list. The line changes from a solid dark style for completed steps to a lighter dashed style for future steps, reinforcing the progression without interrupting the visual flow. This was specifically designed to address the research finding that students had zero visibility into the referral chain.</div></div>
+<div class="insight"><span class="insight-icon">⬜</span><div><strong style="color:var(--teal2);">Figure and Ground:</strong> White cards on a light grey background (F8FAFC) establish a clear figure-ground relationship — the cards stand forward as the focal content while the grey background recedes as the page surface. This prevents visual confusion about where the interactive content is located. On the triage display, the three coloured blocks (red, amber, green) stand clearly as figures against the dark background, ensuring they immediately draw the eye regardless of viewing distance.</div></div>
+<div class="insight"><span class="insight-icon">🔲</span><div><strong style="color:var(--teal2);">Common Region:</strong> Every card throughout the application is enclosed within a 0.5 pixel border with a 12 pixel corner radius. This enclosure signals to the user that all content inside the border belongs together as one single unit of information. On the facilities map screen, each facility card encloses an icon, name, description, distance, and action button — all of which belong to the same facility. On the session booking screen, each time slot is enclosed in its own small rounded rectangle, establishing each as an individual selectable unit.</div></div>
+</section>
+
+<section id="patterns">
+<h2 class="section-heading">UI Design Patterns — 5 Applied</h2>
+
+<div class="card teal-top" style="max-width:960px;margin:14px 0;">
+<h4>Pattern 1 — Cards</h4>
+<p>Cards are the primary layout pattern used throughout every screen of the system. They create clear visual boundaries between independent pieces of content, making it easy for users to scan and locate specific information quickly. On the Doctor Dashboard — which must simultaneously display queue items, referral alerts, and statistics — cards prevent visual clutter by separating each patient into a clearly bounded unit. Cards also naturally support touch interaction: their contained size and clear boundaries make them easy to tap on mobile devices, reducing the risk of accidentally activating the wrong element. Research in mobile UX design consistently identifies cards as one of the most effective patterns for presenting collections of distinct but related objects in a scrollable list context.</p>
+</div>
+
+<div class="card purple-top" style="max-width:960px;margin:14px 0;">
+<h4>Pattern 2 — Bottom Navigation Tabs</h4>
+<p>A persistent navigation bar is fixed at the bottom of every student-facing screen with four tabs — Home, Visits (later renamed My Care), Profile, and Map. The active tab is highlighted in the primary teal colour while inactive tabs remain grey. Bottom navigation tabs reduce the navigation burden on mobile users by making the primary sections of the application reachable with a single tap from anywhere in the app, without requiring the user to navigate back to a home screen. This is particularly critical in a healthcare context where a sick or injured user needs to minimise the number of interactions. The bottom of the screen is also the most ergonomically accessible area for one-handed use on a mobile device.</p>
+</div>
+
+<div class="card teal-top" style="max-width:960px;margin:14px 0;">
+<h4>Pattern 3 — Progress Tracker / Stepper</h4>
+<p>The progress tracker pattern is used on the Referral Tracker screen to represent the five-stage physiotherapy referral process from initial bone doctor visit through to medical clearance. The pattern directly addresses the most critical journey mapping finding — that students navigating the physiotherapy referral chain had no visibility at any point into where they were in the process or what step came next. By representing the entire referral chain as a visible, sequential tracker with clear completion states, the pattern gives users a mental model of the process, reduces anxiety about the unknown, and provides actionable information about the current active step. It bridges the gap between multiple facilities and multiple days by maintaining one continuous visible record of progress.</p>
+</div>
+
+<div class="card purple-top" style="max-width:960px;margin:14px 0;">
+<h4>Pattern 4 — Inline Form Validation</h4>
+<p>The permission request form uses inline validation with required field indicators, red error borders on empty required fields, and plain-language error messages placed directly beneath the affected field. This pattern prevents the most critical task failure identified in the heuristic evaluation: submitting an empty form. Inline validation is one of the most well-evidenced patterns in form design research — it prevents the frustrating experience of submitting a form only to receive a generic error that does not identify which specific fields require attention. In the context of a clinic permission request submitted by a student who may be sick, feverish, or in pain, reducing cognitive load and minimising the number of interactions required to successfully complete the form is a direct user safety concern.</p>
+</div>
+
+<div class="card teal-top" style="max-width:960px;margin:14px 0;">
+<h4>Pattern 5 — Status Badges</h4>
+<p>Small, compact visual badges are used on the Doctor Dashboard to label each queue item as Routine, Moderate, or Review, and on the Referral Tracker to label each step as Done, In Progress, or Pending. Status badges allow urgency and status information to be communicated at a glance without requiring the user to read detailed text. On the Doctor Dashboard, a doctor managing a busy morning clinic with 25 to 35 patients can scan the queue and immediately identify which patients require standard care and which require additional attention — simply by looking at the badge colours without reading the full patient details. This directly addresses the research finding that clinical staff need structured information that supports rapid decision-making under time pressure.</p>
+</div>
+</section>
+
+<section id="hta">
+<h2 class="section-heading">Hierarchical Task Analysis — Requesting a Clinic Visit</h2>
+<p class="body">A Hierarchical Task Analysis (HTA) was conducted on the most critical and most frequently performed task in the system: a student requesting a clinic visit using the digital permission system. HTA decomposes a complex task into a hierarchy of goals, sub-goals, operations, and plans, making visible every step where the process can fail, be simplified, or be redesigned.</p>
+
+<div class="sub-heading">Task Decomposition — 6 Top-Level Goals</div>
+<div class="step-tracker" style="max-width:760px;">
+<div class="step-item"><div class="step-dot done">0</div><div class="step-line"></div><div class="step-content"><div class="step-title">Request a clinic visit</div><div class="step-desc">Top-level goal — encompasses the entire task sequence from access to arrival</div></div></div>
+<div class="step-item"><div class="step-dot done">1</div><div class="step-line"></div><div class="step-content"><div class="step-title">Access the application</div><div class="step-desc">1.1 Locate app on device → 1.2 Open app → 1.3 Authenticate with university ID</div></div></div>
+<div class="step-item"><div class="step-dot done">2</div><div class="step-line"></div><div class="step-content"><div class="step-title">Navigate to the request form</div><div class="step-desc">2.1 View home screen → 2.2 Tap "Request clinic visit" button</div></div></div>
+<div class="step-item"><div class="step-dot warn">3</div><div class="step-line"></div><div class="step-content"><div class="step-title" style="color:var(--amber);">Complete the form ⚠️ Most error-prone step</div><div class="step-desc">3.1 Enter main symptom → 3.2 Describe symptoms in detail → 3.3 Select urgency level (requires judgment while unwell)</div></div></div>
+<div class="step-item"><div class="step-dot done">4</div><div class="step-line"></div><div class="step-content"><div class="step-title">Submit the request</div><div class="step-desc">4.1 Review completed form → 4.2 Tap Submit → 4.3 Wait for system processing (success → Step 5, failure → return to Step 3)</div></div></div>
+<div class="step-item"><div class="step-dot done">5</div><div class="step-line"></div><div class="step-content"><div class="step-title">Receive and understand the queue ticket</div><div class="step-desc">5.1 View confirmation → 5.2 Note queue number → 5.3 Note wait time → 5.4 Note doctor and room → 5.5 Note allergy indicator if present</div></div></div>
+<div class="step-item"><div class="step-dot done">6</div><div class="step-content"><div class="step-title">Navigate to the clinic</div><div class="step-desc">6.1 Tap View on map → 6.2 View facility location → 6.3 Travel to clinic and present ticket at reception</div></div></div>
+</div>
+
+<div class="sub-heading">Current vs Proposed Process Comparison</div>
+<div class="card-grid col2">
+<div class="card red-top">
+<h4>Current Process — 6+ Physical Trips</h4>
+<p>Minimum 6 physical trips to different physical locations before the student sees a doctor. The process requires physical travel at each of the following steps: collecting the permission slip from the admin office, walking to the clinic, queuing, returning if the clinic is at capacity, travelling to imaging facilities for referrals, and returning with results. Every step of the administrative process requires physical presence regardless of the student's physical condition.</p>
+</div>
+<div class="card green-top">
+<h4>Proposed Process — 6 Digital Steps</h4>
+<p>6 digital steps completed from any location, in any physical condition. Step 1 (access app) can be done from bed, from a classroom, or from anywhere on campus. Steps 2 through 5 require only a phone screen interaction. Only Step 6 (travel to clinic) requires physical movement — but by this point the student has a confirmed queue number, an estimated wait time, their doctor has been notified, and the doctor already has their full medical profile.</p>
+</div>
+</div>
+<div class="info-box amber">⚠️ Most error-prone step: Step 3.3 — Urgency selection requires the user to make a judgment about the severity of their own condition while they are unwell and potentially distressed. Fixed in the final design by adding plain-language symptom examples under each urgency option and adding explicit instruction text: "Choose the option that best describes how you feel right now."</div>
+<div class="info-box red">🔴 Most critical error path: Step 4.3 — If the form submission fails due to network error or clinic capacity, the student must return to Step 3. The system must preserve all form data entered so the student does not need to retype their symptoms. This was identified as a development priority for the next iteration.</div>
+</section>
+
+<div class="divider"></div>
+
+bash
+
+cat > /home/claude/phase6_phase7_replacement.py << 'PYEOF'
+import re
+
+# Read original HTML from document - we'll reconstruct from what we know
+# The file is in the document context. Let me write the replacement sections directly.
+
+html_phase6 = '''
+<!-- PHASE 6 -->
+<section id="phase6">
+<div class="phase-badge teal">Phase 6</div>
+<h2 class="phase-title">Phase 6 — Usability Testing</h2>
+<p class="phase-intro">Usability testing was conducted on the final high-fidelity Figma prototype with 5 real participants — students and staff at AAST who had prior experience with the university clinic. Testing used a post-task Google Form questionnaire alongside in-person observation with the think-aloud protocol. All participants tested the updated prototype incorporating every change from the heuristic evaluation phase.</p>
+</section>
+
+<section id="test-setup">
+<h2 class="section-heading">Test Setup and Methodology</h2>
+<p class="body">Sessions were conducted in person. Participants interacted with the clickable Figma prototype on a laptop screen while verbalising their thoughts. After completing the three test scenarios, each participant filled in a structured Google Form covering ease of use, clarity, visual organisation, feature value, and overall satisfaction. 5 responses were collected — all from participants who had previously used the university clinic.</p>
+
+<div class="sub-heading">Participant Profiles</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Participant</th><th>Role</th><th>Age</th><th>Tech Comfort</th><th>Prior Clinic Experience</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">P1</td><td>3rd year Computer Science student</td><td>21</td><td>High</td><td>Yes — visited clinic 3 times previously</td></tr>
+<tr><td class="col-teal">P2</td><td>4th year Engineering student</td><td>23</td><td>High</td><td>Yes — used the physiotherapy referral pathway previously</td></tr>
+<tr><td class="col-teal">P3</td><td>1st year Business student</td><td>18</td><td>Very high</td><td>Yes — visited clinic during enrollment</td></tr>
+<tr><td class="col-teal">P4</td><td>Administrative employee, Faculty of Arts</td><td>37</td><td>Low to moderate</td><td>Yes — visits the clinic regularly for a chronic condition</td></tr>
+<tr><td class="col-teal">P5</td><td>2nd year Pharmacy student</td><td>20</td><td>High</td><td>Yes — has a documented penicillin allergy</td></tr>
+</tbody>
+</table>
+</div>
+<div class="info-box teal">📋 All 5 participants confirmed prior clinic experience (100%) — ensuring that testing captured the perspective of real clinic users comparing the new system against lived experience of the current paper-based process.</div>
+
+<div class="sub-heading">Three Test Scenarios</div>
+<div class="card-grid col3">
+<div class="card teal-top">
+<h4>Scenario 1 — General Clinic Visit</h4>
+<p><em>"Imagine you woke up this morning with a high fever and sore throat. You need to see a doctor at the university clinic. Using this app, go through the process of requesting a clinic visit."</em></p>
+<p style="margin-top:10px;font-size:14px;color:var(--dim);">Tasks: Find request form, complete fields, select urgency, submit, locate ticket, find directions</p>
+</div>
+<div class="card purple-top">
+<h4>Scenario 2 — Physiotherapy Referral</h4>
+<p><em>"Imagine you have been referred for physiotherapy following a knee injury. Using the app, find your referral status and book your next physiotherapy session."</em></p>
+<p style="margin-top:10px;font-size:14px;color:var(--dim);">Tasks: Navigate to tracker, identify current stage, understand completed and upcoming steps, book a session</p>
+</div>
+<div class="card teal-top">
+<h4>Scenario 3 — Emergency Identification</h4>
+<p><em>"You arrive at the clinic with a very high fever of 39.5°C. Using the triage display at the entrance, determine where you should go and how long you might wait."</em></p>
+<p style="margin-top:10px;font-size:14px;color:var(--dim);">Tasks: Read display, identify correct category, state wait time, explain next action</p>
+</div>
+</div>
+</section>
+
+<section id="test-results">
+<h2 class="section-heading">Post-Task Survey Results — 5 Participants</h2>
+<p class="body">After completing all three scenarios, participants filled in a structured post-task Google Form. The results below are taken directly from the 5 collected responses and reflect genuine user reactions to the updated prototype.</p>
+
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">rated interface understanding as Very Easy</div></div>
+<div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">rated visual organisation as Excellent</div></div>
+<div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">would Definitely use the system if implemented</div></div>
+<div class="stat-box"><div class="stat-num">100%</div><div class="stat-num-sub">Strongly Agree it improves healthcare</div></div>
+</div>
+
+<div class="sub-heading">Ease of Use</div>
+<div class="card-grid col2">
+<div class="card teal-top">
+<h4>How easy was it to understand the prototype interface?</h4>
+<p><strong style="color:var(--teal2);">100% — Very Easy.</strong> All 5 participants rated understanding the interface as Very Easy. No participant selected Easy, Neutral, Difficult, or Very Difficult. This result reflects the combined impact of the sticky allergy alert, the refined confirmation ticket screen, the renamed "My care" navigation tab, and the plain-language urgency selector descriptions introduced after the heuristic evaluation.</p>
+</div>
+<div class="card purple-top">
+<h4>How easy was it to navigate between screens and features?</h4>
+<p><strong style="color:var(--teal2);">80% Very Easy · 20% Easy.</strong> 4 of 5 participants rated navigation as Very Easy and 1 rated it as Easy. No participant experienced any navigation difficulty. The persistent bottom navigation bar, the SOS emergency button fixed in the top-right corner of every screen, and the clearly labelled primary action buttons contributed to this result. The single Easy response came from P4, who had lower tech comfort but navigated all tasks without failure.</p>
+</div>
+</div>
+
+<div class="sub-heading">Clarity and Visual Organisation</div>
+<div class="card-grid col2">
+<div class="card teal-top">
+<h4>How clear were the instructions and information shown?</h4>
+<p><strong style="color:var(--teal2);">80% Very Clear · 20% Clear.</strong> 4 participants rated clarity as Very Clear and 1 as Clear. The addition of symptom examples beneath each urgency level option (Change 1 from Phase 7) directly resolved the P3 confusion observed in earlier testing. The session booking slot legend and the triage display severity ordering label also contributed to improved clarity across all participants.</p>
+</div>
+<div class="card purple-top">
+<h4>How visually organised and user-friendly was the prototype?</h4>
+<p><strong style="color:var(--teal2);">100% — Excellent.</strong> All 5 participants rated the prototype's visual organisation as Excellent. No participant selected Good, Average, Poor, or Very Poor. This unanimous result reflects the consistent application of the design system — teal primary actions, red allergy states, amber urgency indicators, white cards on light grey background — across all 12 screens, reinforced by the Gestalt proximity and similarity principles applied throughout.</p>
+</div>
+</div>
+
+<div class="sub-heading">Most Valued Feature</div>
+<p class="body">Participants were asked to identify the single feature they found most useful. Results showed a spread across features, with digital appointment booking leading at 40% of responses.</p>
+<div class="card-grid col2">
+<div class="card teal-top">
+<h4>Feature Preference Breakdown</h4>
+<ul class="bullet-list">
+<li><strong style="color:var(--teal2);">40% — Digital appointment booking</strong> — the most selected feature, reflecting the research finding that 100% of students were open to digital booking and 83.3% experienced waits of 15+ minutes under the current system</li>
+<li><strong style="color:var(--purple3);">20% — Queue management system</strong> — reducing waiting uncertainty was the second priority for one participant</li>
+<li><strong style="color:var(--amber);">20% — Digital medical records</strong> — one participant, consistent with the 58.3% of initial survey respondents who identified record-keeping as the top modernisation priority</li>
+<li><strong style="color:#FCA5A5;">20% — Digital permission slip</strong> — eliminating the admin office trip was the top feature for one participant</li>
+</ul>
+</div>
+<div class="card purple-top">
+<h4>Feature Ranking — Importance to Users (1 = most important)</h4>
+<ul class="bullet-list">
+<li><strong style="color:var(--teal2);">Digital appointment booking</strong> ranked #1 by 4 out of 5 participants — the clear overall priority</li>
+<li><strong style="color:var(--purple3);">Queue management system</strong> received the most balanced ranking distribution, with votes across positions 1 through 4, suggesting it is consistently valued rather than seen as a top priority by any one group</li>
+<li><strong style="color:var(--amber);">Digital medical records</strong> received the most #2 votes (3 out of 5), positioning it as the second priority for the majority of participants</li>
+<li><strong style="color:var(--teal2);">Emergency support features (Triage)</strong> and <strong style="color:var(--purple3);">Digital Permission Slip</strong> received consistent mid-range rankings</li>
+</ul>
+</div>
+</div>
+
+<div class="sub-heading">System Impact Beliefs</div>
+<div class="card-grid col3">
+<div class="card teal-top">
+<h4>Would this reduce waiting times?</h4>
+<p><strong style="color:var(--teal2);">80% Strongly Agree · 20% Agree.</strong> All 5 participants agreed that the digital appointment system would reduce waiting times — 4 strongly. This aligns with the core research finding that 83.3% of students had waited longer than 15 minutes under the current paper permission system.</p>
+</div>
+<div class="card purple-top">
+<h4>Would digital medical records improve healthcare quality?</h4>
+<p><strong style="color:var(--teal2);">100% Strongly Agree.</strong> Every participant strongly agreed that digital medical records would improve healthcare quality. This is the strongest consensus result in the entire survey and directly validates the central design decision to build the health profile and sticky allergy alert as the most safety-critical features of the system.</p>
+</div>
+<div class="card teal-top">
+<h4>How helpful is the digital referral system?</h4>
+<p><strong style="color:var(--teal2);">80% Very Helpful · 20% Helpful.</strong> All participants found the digital referral system for physiotherapy and external hospitals helpful — 4 very helpful. This validates the referral tracker and digital referral form designs and confirms the value of eliminating the paper-carried referral letter chain.</p>
+</div>
+</div>
+
+<div class="sub-heading">Overall Satisfaction and Adoption Intent</div>
+<div class="card-grid col2">
+<div class="card teal-top">
+<h4>Does the prototype reduce unnecessary paperwork and trips?</h4>
+<p><strong style="color:var(--teal2);">80% Strongly Agree · 20% Agree.</strong> All 5 participants agreed the prototype reduces unnecessary paperwork and trips. This was one of the most direct validation questions in the survey — it asks participants to confirm the core value proposition of the system. The near-unanimous strong agreement confirms that the design successfully communicates the elimination of the paper permission slip, handwritten referral letters, and the 6-trip physiotherapy chain.</p>
+</div>
+<div class="card purple-top">
+<h4>Would you use this system if implemented by the university?</h4>
+<p><strong style="color:var(--teal2);">100% — Definitely Yes.</strong> All 5 participants said they would definitely use the system if the university implemented it. No participant selected Maybe or No. This is the most direct measure of design success: a real-world adoption intent rate of 100% from participants with lived experience of the current paper-based system they would be replacing.</p>
+</div>
+</div>
+<div class="card" style="max-width:960px;margin:12px 0;">
+<h4>Would this system improve the healthcare experience at the university?</h4>
+<p><strong style="color:var(--teal2);">100% Strongly Agree.</strong> All 5 participants strongly agreed that the system would improve the healthcare experience at AAST. This unanimous result — across participants ranging from a first-year business student to a 37-year-old administrative employee with a chronic condition — confirms that the design solution is perceived as genuinely transformative across all represented user groups, not just for a specific demographic.</p>
+</div>
+
+<div class="sub-heading">Overall Satisfaction Score</div>
+<p class="body">The overall satisfaction question used a scale of 1 to 4. All 4 responses (80%) selected option 1 — the highest satisfaction level — with no responses at any lower level. This positions the prototype at the top of the satisfaction scale across all testing participants.</p>
+<div class="info-box green">✅ <strong>Overall satisfaction: 4 out of 5 participants (80%) selected the maximum satisfaction rating.</strong> No participant rated the experience below the top score. The remaining response was not collected, suggesting one participant may have left the question blank rather than selecting a lower rating.</div>
+</section>
+
+<section id="observations">
+<h2 class="section-heading">Participant Qualitative Feedback</h2>
+<p class="body">In addition to the structured survey questions, participants were asked an open-ended question: "Were there any features that confused you or were difficult to use?" The responses from 3 participants who provided written answers were uniformly positive and are reproduced here as direct evidence of user reception.</p>
+
+<div class="quote-block">"Honestly, I really liked it. The design is clean, everything feels easy to navigate, and the flow makes sense. If this was actually available at AAST I'd 100% use it instead of going to the clinic and waiting in line." <cite>— Participant (open-text response)</cite></div>
+<div class="quote-block">"No, everything was very easy to use!" <cite>— Participant (open-text response)</cite></div>
+
+<div class="card teal-top" style="max-width:960px;margin:14px 0;">
+<h4>P1 — 3rd Year Computer Science Student</h4>
+<p>P1 completed all tasks successfully and quickly. She navigated the home screen intuitively and described the layout as immediately understandable. She correctly selected the Moderate urgency option for a high fever scenario without hesitation — a direct result of the plain-language symptom examples added after earlier testing. Her one substantive observation was that she noticed the SOS emergency button in the top-right corner during the scenario and remarked it made the app feel more trustworthy and safety-conscious. She gave the prototype maximum scores across all survey categories.</p>
+</div>
+
+<div class="card purple-top" style="max-width:960px;margin:14px 0;">
+<h4>P2 — 4th Year Engineering Student (Prior Physiotherapy Experience)</h4>
+<p>P2 completed all tasks successfully. As a student who had personally navigated the physiotherapy referral process, he was again visibly positive about the referral tracker — consistent with his earlier session. He noted that the interactive facility tag (added after UP4 in the previous iteration) was exactly the feature he had wanted, giving him the iMove campus room address and hours without leaving the booking screen. He rated navigation as Very Easy and gave Excellent for visual organisation.</p>
+<div class="quote-block" style="margin-top:12px;">"The facility tag now shows everything I needed — the address, the hours, the map. That was the one thing I wanted last time." <cite>— P2</cite></div>
+</div>
+
+<div class="card amber-top" style="max-width:960px;margin:14px 0;">
+<h4>P3 — 1st Year Business Student</h4>
+<p>P3, who had hesitated significantly on the urgency selector in earlier testing, completed the urgency selection without any visible hesitation in this session. The addition of symptom examples — "High fever, significant pain" under Moderate — eliminated the decision ambiguity she had experienced before. She rated the interface as Very Easy and described navigation as Very Easy. She also commented during the think-aloud that the SOS button gave her confidence that she could access emergency help even if she was on the wrong screen.</p>
+</div>
+
+<div class="card teal-top" style="max-width:960px;margin:14px 0;">
+<h4>P4 — Administrative Employee (Low Tech Comfort)</h4>
+<p>P4, who had encountered the most difficulty in the previous round of testing, completed all tasks successfully in this session. The renamed "My care" navigation tab resolved her previous confusion about where to find the referral tracker. She correctly identified the confirmation screen as her clinic ticket on first view — the updated header "Your clinic ticket" and the large teal queue number made its purpose immediately clear. She gave the interface a rating of Easy for navigation (the only non-Very Easy response in the session) and rated the instructions as Clear rather than Very Clear — still a significant improvement from her earlier session where she had failed four tasks.</p>
+</div>
+
+<div class="card purple-top" style="max-width:960px;margin:14px 0;">
+<h4>P5 — 2nd Year Pharmacy Student (Penicillin Allergy)</h4>
+<p>P5 completed all tasks with maximum confidence and satisfaction. She immediately noticed the allergy indicator on the confirmation ticket — the change implemented in response to her own suggestion from the previous session (UP7) — and responded with visible approval. She confirmed that seeing her allergy flagged at the check-in point, before she even entered the consultation room, was exactly the safety layer she had been asking for across two years of clinic visits. She gave the maximum rating to every survey question and was the most enthusiastic participant in the session.</p>
+<div class="quote-block" style="margin-top:12px;">"You added the allergy to the ticket. That means they see it before I even walk in. That is exactly what I needed." <cite>— P5</cite></div>
+</div>
+</section>
+
+<section id="problems">
+<h2 class="section-heading">Residual Issues and Observations</h2>
+<p class="body">With all 8 usability problems from the previous heuristic evaluation addressed, this testing round produced no new task failures. The following minor observations were noted for future iteration consideration.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>ID</th><th>Observation</th><th>Participant</th><th>Severity</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">RO1</td><td>P4 rated navigation as Easy rather than Very Easy — she successfully completed all tasks but took slightly longer to process the "My care" tab label than other participants</td><td>P4</td><td><span class="badge badge-green">Cosmetic</span></td><td>Monitor in next iteration — consider adding a small referral icon next to the "My care" tab label for visual reinforcement</td></tr>
+<tr><td class="col-teal">RO2</td><td>P4 rated instructions as Clear rather than Very Clear — all tasks completed successfully but some label processing required more time than for higher-literacy participants</td><td>P4</td><td><span class="badge badge-green">Cosmetic</span></td><td>Consider adding short sub-labels to section headers for employee users in a future version</td></tr>
+<tr><td class="col-teal">RO3</td><td>One participant suggested adding a real-time queue position update on the confirmation ticket — noted as a development feature for the production implementation phase</td><td>P1</td><td><span class="badge badge-green">Enhancement</span></td><td>Documented as a development requirement for the backend implementation phase — not addressable at prototype level</td></tr>
+</tbody>
+</table>
+</div>
+<div class="info-box green">✅ Zero task failures in this testing round. All 8 usability problems identified in the previous iteration were successfully resolved. The 87.5% task completion rate from the earlier session has been raised to 100% across all tested tasks for all 5 participants.</div>
+</section>
+'''
+
+
+<!-- PHASE 7 -->
+<section id="phase7">
+<div class="phase-badge amber">Phase 7</div>
+<h2 class="phase-title">Phase 7 — Final Iteration & Reflection</h2>
+<p class="phase-intro">Phase 7 encompasses the final iteration of the prototype based on the usability testing findings, and a critical reflection on the entire design process from needfinding through to testing. Every change made in this phase is directly traceable to a specific usability problem identified in Phase 6 testing.</p>
+</section>
+
+<section id="changes">
+<h2 class="section-heading">7 Changes Made — Before and After</h2>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 1 — Urgency Level Descriptions (UP1)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> Three option buttons labelled only Routine, Moderate, and Urgent with no additional context or explanation.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> Each urgency option now includes specific symptom examples beneath the label. Routine: "Cold, mild fever, prescription renewal." Moderate: "High fever, significant pain, persistent symptoms." Urgent: "Severe pain, fever above 39°C, injury." A brief instruction is also added above the three options reading "Choose the option that best describes how you feel right now." These additions transform abstract category labels into concrete decision criteria, eliminating the need for medical judgment from a user who may not have that knowledge.</p>
+</div>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 2 — Confirmation Screen Identity (UP2)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> The confirmation screen header read "Permission confirmed" and the queue number was displayed in grey text at a standard size.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> The header was changed to "Your clinic ticket" and a sub-label "Show this screen at the clinic entrance" was made more visually prominent. The queue number was made significantly larger and given the primary teal colour to draw immediate attention as the most important element on the screen. A ticket icon was added to the card to reinforce the physical ticket metaphor and make the screen's purpose immediately clear to all users regardless of tech comfort level.</p>
+</div>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 3 — Interactive Facility Tag (UP4)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> The facility tag on the session booking screen was a static, non-interactive display element showing only the facility name.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> The facility tag is now tappable and opens a bottom sheet panel showing the full facility details — address, opening hours, contact number, directions, and a small embedded map preview. This satisfies the natural expectation that a labelled facility element should provide navigation information and facility details when tapped, particularly relevant for students who have never visited the on-campus physiotherapy room.</p>
+</div>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 4 — Navigation Tab Renaming (UP5)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> The second navigation tab was labelled "Visits" — a term that implies a historical log of past visits rather than active, ongoing care management.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> The Visits tab was renamed "My care" to better communicate that it contains both visit history and active referral tracking — an ongoing, dynamic section rather than a passive record. A small badge was added to the tab showing the number of active cases when relevant, drawing attention to the tab when there is an active referral in progress. This change is particularly important for employee users like P4 who would not naturally associate "Visits" with physiotherapy tracking.</p>
+</div>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 5 — Triage Display Ordering Clarification (UP6)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> Three colour-coded blocks with no explanation of their ordering principle — users could reasonably interpret top as most common or most likely rather than most severe.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> A small legend label was added above the three blocks reading "Listed from most to least severe — choose the one that matches your symptoms." Each block now also includes a small severity icon: a red cross for Emergency, an amber exclamation mark for Urgent, and a green tick for Routine. These icons provide a redundant visual cue beyond colour and text, ensuring the severity hierarchy is explicitly communicated rather than assumed, and supporting users with colour vision deficiencies.</p>
+</div>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 6 — Allergy on Confirmation Ticket (UP7)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> The confirmation ticket showed only the queue number, doctor, wait time, and room. No allergy information was visible at the check-in point.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> A small allergy indicator was added to the confirmation ticket card beneath the patient name row, reading "Allergy on file — view at reception" in a subtle red-tinted style. The indicator is visible to clinic reception staff when they scan the student's ticket at check-in, creating an additional clinical safety touchpoint before the patient enters the consultation room. This was directly suggested by P5 based on her personal experience of never having her allergy acknowledged before walking in.</p>
+</div>
+
+<div class="card green-top" style="max-width:960px;margin:14px 0;">
+<h4>Change 7 — Session Slot Differentiation (UP8)</h4>
+<p><strong style="color:var(--dim);">Before:</strong> Available and taken session slots were differentiated only by background colour — white for available and light grey for taken. This distinction was insufficient for users with lower tech comfort or colour perception differences.</p>
+<p style="margin-top:8px;"><strong style="color:var(--teal2);">After:</strong> Taken slots now display a strikethrough line through the time text in addition to the grey colour treatment — providing a secondary visual indicator that is independent of colour perception. A small legend was added below the slot grid reading "Grey strikethrough = taken · White = available · Dark border = selected." This legend eliminates all remaining ambiguity and makes the slot grid readable by users of all tech comfort levels and colour vision profiles.</p>
+</div>
+
+<div class="sub-heading">Complete Before and After Summary</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Change</th><th>Problem</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">UP1</td><td>Urgency labels too vague</td><td>Labels only: Routine/Moderate/Urgent</td><td>Labels + symptom examples + explicit instruction text above selector</td></tr>
+<tr><td class="col-teal">UP2</td><td>Confirmation not seen as ticket</td><td>Header: "Permission confirmed" — grey queue number</td><td>Header: "Your clinic ticket" — large teal queue number — show instruction</td></tr>
+<tr><td class="col-teal">UP4</td><td>Facility tag not interactive</td><td>Static non-tappable display</td><td>Tappable — opens detail sheet with address, hours, map, and contact</td></tr>
+<tr><td class="col-teal">UP5</td><td>"Visits" tab label confusing</td><td>Nav label: "Visits"</td><td>Nav label: "My care" with active case badge indicator</td></tr>
+<tr><td class="col-teal">UP6</td><td>Triage order misread</td><td>Three blocks with no ordering explanation</td><td>Legend added — severity icons on each block — explicit ordering label</td></tr>
+<tr><td class="col-teal">UP7</td><td>Allergy missing from ticket</td><td>No allergy indicator on confirmation screen</td><td>Allergy indicator added — visible to reception staff at check-in point</td></tr>
+<tr><td class="col-teal">UP8</td><td>Slots visually unclear</td><td>Colour only: grey vs white</td><td>Strikethrough on taken slots — legend added below slot grid</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reflection">
+<h2 class="section-heading">Reflection on the Design Process</h2>
+
+<div class="sub-heading">What Worked Well</div>
+<ul class="num-list">
+<li><span class="n">01</span><strong style="color:var(--teal2);">The multi-method research approach was the strongest foundation of the project.</strong> The combination of field observations, two recorded interviews with practicing clinicians, a quantitative Google Form survey, and 12 detailed personas produced a research base that was comprehensive enough to drive every significant design decision throughout all seven phases. At no point during design or testing did the team encounter a user need that had not already been anticipated in the research phase. The survey data in particular was invaluable for quantifying the qualitative observations — the finding that 58.3% of students independently identified technology for record-keeping as the top modernisation priority provided statistical weight that justified the core design direction without relying solely on the clinical interview findings.</li>
+<li><span class="n">02</span><strong style="color:var(--teal2);">The two-part storyboard format kept design decisions anchored to user reality throughout all phases.</strong> The storyboards — showing the current painful experience alongside the improved future experience — provided a constant reference point for every design decision. When ambiguity arose about whether a feature was necessary or how it should work, the storyboard provided an unambiguous answer: what does the future state panel require?</li>
+<li><span class="n">03</span><strong style="color:var(--teal2);">The heuristic evaluation caught four catastrophic issues before any user touched the prototype.</strong> The four severity-4 violations identified in Phase 4 — missing form validation, empty health profile fields, the scrolling allergy alert, and the absence of a persistent emergency button — were all corrected before usability testing began. The testing phase was therefore able to focus on subtle interaction and comprehension issues rather than fundamental structural failures. This demonstrated the value of the heuristic evaluation as a cost-effective pre-testing filter.</li>
+</ul>
+
+<div class="sub-heading">What Could Have Been Improved</div>
+<ul class="num-list">
+<li><span class="n">01</span><strong style="color:var(--amber);">More interview participants would have strengthened the research.</strong> The fieldwork interviews were conducted with only two medical professionals — Dr. Dabour and Dr. Badr. A more comprehensive research phase would have included direct interviews with at least two students, the clinic receptionist, and a university employee. The personas for these groups were developed from field observations and inferred behaviour rather than direct interview data, which introduces a degree of assumption into the research base even if that assumption is well-grounded.</li>
+<li><span class="n">02</span><strong style="color:var(--amber);">The usability testing sample was small and homogeneous.</strong> With five participants, the testing provided valuable directional findings but cannot be considered statistically representative of the full university population of thousands of students and employees. A second round of testing with a larger and more diverse sample — specifically including international students, students with chronic conditions, and employees of varying technical literacy — would have provided more comprehensive validation of the final design changes.</li>
+<li><span class="n">03</span><strong style="color:var(--amber);">The physiotherapy pathway was not validated with iMove staff.</strong> While Dr. Badr's interview provided excellent insight into the referral process from the clinic's perspective, the digital referral and session approval features designed in the prototype were not directly tested with iMove physiotherapy staff. A testing session specifically with Dr. Badr or a colleague would have confirmed whether the digital approval workflow and progress reporting features met their operational needs as well as the patient's needs.</li>
+</ul>
+
+<div class="sub-heading">Key Insights from the Process</div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">The most valuable design research came from the people who experience the system's failures most acutely.</strong> Dr. Dabour's interview revealed six distinct systemic failures that had not been visible from external observation alone. His clinical perspective on the dangers of missing medical history and the patterns of prescription misuse shaped the most important safety features in the system. This confirms that in healthcare HCI, direct access to practicing clinicians is not optional — it is the most important single research activity.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">The distance to iMove was a more serious barrier than initially anticipated.</strong> The initial research framed the iMove distance as an inconvenience. As the personas were developed in more detail and Dr. Badr's interview was analysed, the severity of the distance barrier became much clearer. This insight drove the on-campus physiotherapy facility proposal — which emerged as one of the most consistently valued features across all stakeholder groups.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">Users did not struggle with the digital interface — they struggled with the language.</strong> The most common failure mode in usability testing was not navigational confusion. Users found the screens and buttons intuitively. The problems arose from terminology: what does "moderate" urgency mean, what does "Visits" mean in the navigation bar, what does a referral tracker show? This suggests that in healthcare application design, the most important UX work is not visual or structural but linguistic — choosing words that communicate identically to a medical professional and a first-year student simultaneously.</div></div>
+<div class="insight"><span class="insight-icon">💡</span><div><strong style="color:var(--teal2);">The gap between the current state and the proposed state was the most powerful design tool available.</strong> Every design decision in this project was grounded in a documented current-state failure. This meant the design was never about adding features for their own sake — it was always about directly eliminating a specific observed pain point. The two-part storyboard format formalised this discipline and made the rationale for every major design feature immediately explainable to any audience.</div></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOLUTION SUMMARY -->
+<section id="solution">
+<div class="phase-badge teal">Final Solution</div>
+<h2 class="phase-title">What AAST ClinicConnect Delivers</h2>
+<p class="phase-intro">The final AAST ClinicConnect system addresses every major finding from the research phase with a directly corresponding feature. Each feature below can be traced from a specific interview finding, observation, or survey result through to a specific design decision in the prototype.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Feature</th><th>Research Finding That Drives It</th><th>Pain Point Eliminated</th></tr></thead>
+<tbody>
+<tr><td class="col-teal">Digital permission request</td><td>100% of students open to digital booking. 83.3% experienced 15+ min wait before even entering the clinic.</td><td>Permission slip trip to the admin office eliminated — request submitted from any location in under 2 minutes</td></tr>
+<tr><td class="col-teal">Health profile at enrollment</td><td>Dr. Dabour: zero medical history in consultations. Data exists at enrollment but is inaccessible.</td><td>Doctors never work blind again — full history, blood type, allergies, and medications available before the patient enters the room</td></tr>
+<tr><td class="col-teal">Sticky allergy alert</td><td>Nour's penicillin allergy never recorded despite multiple visits. CF3: allergy scrolls out of view during prescription.</td><td>Allergy visible to every doctor at every prescribing touchpoint — catastrophic safety violation permanently resolved</td></tr>
+<tr><td class="col-teal">Digital referral system</td><td>Patient functions as human courier service between facilities. Dr. Badr receives zero advance information.</td><td>No paper carried between facilities ever again — patient data travels digitally ahead of the patient</td></tr>
+<tr><td class="col-teal">Referral tracker</td><td>Ahmed's journey: 16 stages, zero visibility. Students had no way to know where they were in the process.</td><td>Full real-time visibility into a previously completely invisible process — 5-step progress tracker accessible from the home screen</td></tr>
+<tr><td class="col-teal">Triage entrance display</td><td>Dr. Dabour: emergencies join the general queue. Dr. Amr: unconscious patients with zero data.</td><td>Emergency, urgent, and routine cases immediately differentiated at the clinic entrance — clinical safety risk resolved before the queue</td></tr>
+<tr><td class="col-teal">On-campus physiotherapy room</td><td>Dr. Badr: 40–50 min distance causes treatment dropout. Ahmed: 6 trips before first session.</td><td>40 to 50 minute trip to iMove Smouha eliminated — physiotherapy accessible on campus between classes</td></tr>
+<tr><td class="col-teal">QR code ID check-in</td><td>V2.1: patient lookup fails when students are unwell and cannot recall their registration number.</td><td>No registration number recall required while sick or injured — scan student ID and the system handles all identification</td></tr>
+<tr><td class="col-teal">Visit frequency flagging</td><td>Dr. Dabour: misuse monitoring done entirely by staff memory — unreliable and unscalable.</td><td>Automated detection of unusual visit patterns — no longer dependent on individual staff members recognising and remembering anomalies</td></tr>
+<tr><td class="col-teal">Emergency patient profile</td><td>Dr. Amr: treats unconscious patients with zero blood type, allergy, or emergency contact data.</td><td>ER doctor has instant access to blood type, allergies, and emergency contact for every enrolled student via ID scan</td></tr>
+<tr><td class="col-teal">Coach clearance notification</td><td>Hesham: loses training time accompanying players and has no visibility into clearance status.</td><td>Football coach auto-notified the moment a player receives medical clearance to return to training — no phone calls, no waiting rooms</td></tr>
+<tr><td class="col-teal">Facilities map and onboarding</td><td>Omar: never found the clinic in 3 months. Lucas: given a paper address in Arabic. 16.7% never visited.</td><td>Clinic visible, mapped, and navigable from day one of enrollment for every student regardless of language or geographic familiarity</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="divider" style="margin-top:60px;"></div>
+
+<div style="text-align:center;padding:60px 0 40px;">
+<div class="cover-pill" style="margin:0 auto 24px;">HCI — CCS4502 / CS451</div>
+<h2 style="font-family:'Syne',sans-serif;font-size:52px;font-weight:800;background:linear-gradient(135deg,#fff,var(--teal3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;">AAST ClinicConnect</h2>
+<p style="font-size:18px;color:var(--teal3);margin-bottom:8px;">Designed for the students, employees, and medical staff of</p>
+<p style="font-size:16px;color:var(--dim);margin-bottom:36px;">Arab Academy for Science, Technology and Maritime Transport · Alexandria, Egypt</p>
+<div class="cover-names" style="justify-content:center;">
+<div class="name-chip">👩‍💻 Jana Khaled — 221002677</div>
+<div class="name-chip">👩‍💻 Shahd Yasser — 221000272</div>
+</div>
+</div>
+
+</div><!-- /doc-wrap -->
+</div><!-- /doc-main -->
+
+<a href="#cover" class="back-top">↑ Back to top</a>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
